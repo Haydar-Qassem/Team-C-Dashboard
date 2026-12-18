@@ -1,0 +1,52 @@
+:root {
+  /* font families */
+  --font-primary: "Inter", sans-serif;
+  --arabic-font: "Cairo", sans-serif;
+
+  /* colors */
+
+  /* sizes */
+}
+
+/* CSS Reset & Globals */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  /* color: var(); */
+  text-decoration: none;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: min(1200px, calc(100% - 40px));
+  max-width: 1200px;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin: 0 auto;
+}
+
+/* RTL Support */
+[dir="rtl"] body,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  font-family: var(--arabic-font), var(--font-primary);
+}
