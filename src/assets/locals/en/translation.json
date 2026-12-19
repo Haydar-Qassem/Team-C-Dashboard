@@ -1,11 +1,41 @@
 {
+  "topBar": {
+    "switchLanguage": "العربية"
+  },
   "nav": {
     "home": "Home",
+    "services": "Services",
+    "myRequests": "My requests",
+    "about": "About",
+    "login": "Log in",
+    "register": "Create account",
+    "notifications": "Notifications",
+    "logout": "Log out",
+    "brandAlt": "Al Dandashi Educational Foundation",
+    "mainNavigation": "Main navigation",
     "profile": "Profile"
   },
-  "notFound": {
-    "pageTitle": "Page Not Found",
-    "title": "Page Not Found",
-    "description": "The page you are looking for might have been moved, deleted, or never existed."
+  "home": {
+    "pageTitle": "Home",
+    "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
+    "title": "All your services in one place"
+  },
+  "common": { 
+    "loading": "Loading...",
+    "siteName": "Al Dandashi Educational Foundation",
+    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+  },
+
+  "footer": {
+  "portal": "Portal",
+  "foundation": "Foundation",
+  "contact": "Contact",
+  "programs": "Programs",
+  "news": "News",
+  "location": "Homs, Syria",
+  "copyright": "© {{year}} Al Dandashi Educational Foundation. All rights reserved.",
+  "legalNav": "Legal links",
+  "privacyPolicy": "Privacy policy",
+  "terms": "Terms"
   }
 }
