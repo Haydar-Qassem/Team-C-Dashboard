@@ -7,10 +7,13 @@ import { STATUS } from "../../constants/Statuses";
 import FilterChip from "../../components/common/filter-chip";
 import { useState } from "react";
 import Toggle from "../../components/common/toggle";
+import OtpBox from "../../components/common/OTPBox";
+import OTPBox from "../../components/common/OTPBox";
 
 const HomePage = () => {
   const { t } = useTranslation();
   const [enabled, setEnabled] = useState(false);
+  const [otp, setOtp] = useState("");
 
   return (
     <AppTemplate pageTitle={t("nav.home")} path={PathConstants.HOME}>
@@ -38,6 +41,8 @@ const HomePage = () => {
       <FilterChip label="الدورات" showCount={false} />
 
       <Toggle on={enabled} onChange={setEnabled} />
+
+      <OTPBox value={otp} onChange={setOtp} length={4} />
     </AppTemplate>
   );
 };
