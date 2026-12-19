@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import AppTemplate from "../../components/app-template";
 import PathConstants from "../../routes/pathConstants";
 import Button from "../../components/common/Button";
+import StatusBadge from "../../components/common/StatusBadge";
+import { STATUS } from "../../constants/Statuses";
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -28,6 +30,11 @@ const HomePage = () => {
       <Button variant="success" fullWidth>
         تأكيد
       </Button>
+      <StatusBadge status={STATUS.PENDING} />
+
+      <StatusBadge status={STATUS.APPROVED} />
+
+      <StatusBadge status={STATUS.REJECTED} />
     </AppTemplate>
   );
 };

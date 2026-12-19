@@ -20,22 +20,29 @@
     "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
     "title": "All your services in one place"
   },
-  "common": { 
+  "common": {
     "loading": "Loading...",
     "siteName": "Al Dandashi Educational Foundation",
     "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
   },
 
   "footer": {
-  "portal": "Portal",
-  "foundation": "Foundation",
-  "contact": "Contact",
-  "programs": "Programs",
-  "news": "News",
-  "location": "Homs, Syria",
-  "copyright": "© {{year}} Al Dandashi Educational Foundation. All rights reserved.",
-  "legalNav": "Legal links",
-  "privacyPolicy": "Privacy policy",
-  "terms": "Terms"
+    "portal": "Portal",
+    "foundation": "Foundation",
+    "contact": "Contact",
+    "programs": "Programs",
+    "news": "News",
+    "location": "Homs, Syria",
+    "copyright": "© {{year}} Al Dandashi Educational Foundation. All rights reserved.",
+    "legalNav": "Legal links",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms"
+  },
+
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "moreInfo": "More information needed"
   }
 }
