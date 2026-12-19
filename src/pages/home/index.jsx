@@ -9,6 +9,7 @@ import { useState } from "react";
 import Toggle from "../../components/common/toggle";
 import OtpBox from "../../components/common/OTPBox";
 import OTPBox from "../../components/common/OTPBox";
+import Avatar from "../../components/common/Avatar";
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -43,6 +44,10 @@ const HomePage = () => {
       <Toggle on={enabled} onChange={setEnabled} />
 
       <OTPBox value={otp} onChange={setOtp} length={4} />
+
+      <Avatar initials="هـق" />
+      <Avatar initials="أح" size="M" />
+      <Avatar initials="م" size="S" />
     </AppTemplate>
   );
 };
