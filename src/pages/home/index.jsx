@@ -4,6 +4,7 @@ import PathConstants from "../../routes/pathConstants";
 import Button from "../../components/common/Button";
 import StatusBadge from "../../components/common/StatusBadge";
 import { STATUS } from "../../constants/Statuses";
+import FilterChip from "../../components/common/filter-chip";
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -35,6 +36,9 @@ const HomePage = () => {
       <StatusBadge status={STATUS.APPROVED} />
 
       <StatusBadge status={STATUS.REJECTED} />
+      <FilterChip label="الكل" count={12} />
+      <FilterChip label="المنح" count={5} selected />
+      <FilterChip label="الدورات" showCount={false} />
     </AppTemplate>
   );
 };
