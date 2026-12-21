@@ -10,6 +10,7 @@ import Toggle from "../../components/common/toggle";
 import OtpBox from "../../components/common/OTPBox";
 import OTPBox from "../../components/common/OTPBox";
 import Avatar from "../../components/common/Avatar";
+import ServiceCard from "../../components/common/ServiceCard";
 
 const HomePage = () => {
   const { t } = useTranslation();
@@ -48,6 +49,50 @@ const HomePage = () => {
       <Avatar initials="هـق" />
       <Avatar initials="أح" size="M" />
       <Avatar initials="م" size="S" />
+
+      <div style={{ display: "flex", gap: "20px" }}>
+        <ServiceCard
+          title="منحة التفوق الدراسي"
+          description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
+          responseTime="الرد خلال 10 أيام عمل"
+          actionLabel="ابدأ الطلب"
+          onAction={() => console.log("Start application")}
+        />
+
+        <ServiceCard
+          title="منحة التفوق الدراسي"
+          description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
+          responseTime="الرد خلال 10 أيام عمل"
+          actionLabel="ابدأ الطلب"
+          onAction={() => console.log("Start application")}
+          variant="featured"
+        />
+        <ServiceCard
+          title="منحة التفوق الدراسي"
+          description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
+          responseTime="الرد خلال 10 أيام عمل"
+          actionLabel="ابدأ الطلب"
+          onAction={() => console.log("Start application")}
+          variant="compact"
+        />
+        {/* <ServiceCard
+          title="منحة التفوق الدراسي"
+          description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
+          variant="default"
+        />
+
+        <ServiceCard
+          title="منحة التفوق الدراسي"
+          description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
+          variant="featured"
+        />
+
+        <ServiceCard
+          title="منحة التفوق الدراسي"
+          description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
+          variant="compact"
+        /> */}
+      </div>
     </AppTemplate>
   );
 };
