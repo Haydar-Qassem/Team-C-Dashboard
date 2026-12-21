@@ -11,11 +11,20 @@ import OtpBox from "../../components/common/OTPBox";
 import OTPBox from "../../components/common/OTPBox";
 import Avatar from "../../components/common/Avatar";
 import ServiceCard from "../../components/common/ServiceCard";
+import FileChip from "../../components/common/FileChip";
 
 const HomePage = () => {
   const { t } = useTranslation();
   const [enabled, setEnabled] = useState(false);
   const [otp, setOtp] = useState("");
+
+  const handleDownload = () => {
+    console.log("Download file");
+  };
+
+  const handleRemove = () => {
+    console.log("Remove file");
+  };
 
   return (
     <AppTemplate pageTitle={t("nav.home")} path={PathConstants.HOME}>
@@ -92,6 +101,35 @@ const HomePage = () => {
           description="دعم رسوم الدراسة للطلاب المتفوقين للعام الدراسي الحالي."
           variant="compact"
         /> */}
+      </div>
+
+      <div style={{ width: "360px", display: "grid", gap: "16px" }}>
+        <FileChip
+          fileName="كشف_العلامات_2026.pdf"
+          fileSize={1200}
+          status="download"
+          onDownload={handleDownload}
+        />
+
+        <FileChip
+          fileName="كشف_العلامات_2026.pdf"
+          fileSize={1200}
+          status="remove"
+          onRemove={handleRemove}
+        />
+
+        <FileChip
+          fileName="كشف_العلامات_2026.pdf"
+          status="uploading"
+          progress={64}
+          onRemove={handleRemove}
+        />
+
+        <FileChip
+          fileName="كشف_العلامات_2026.pdf"
+          status="error"
+          onRemove={handleRemove}
+        />
       </div>
     </AppTemplate>
   );
