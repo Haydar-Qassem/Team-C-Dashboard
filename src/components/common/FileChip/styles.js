@@ -10,10 +10,12 @@ export const Chip = styled.div`
   min-height: 69px;
   padding: 10px 12px;
 
-  background: ${({ $status }) => ($status === "error" ? "#FBE7E4" : "#FAF8F3")};
+  background: ${({ $status }) =>
+    $status === "error" ? "var(--error-100)" : "var(--ink-50)"};
 
   border: 1px solid
-    ${({ $status }) => ($status === "error" ? "#C64D45" : "#E8E4DA")};
+    ${({ $status }) =>
+      $status === "error" ? "var(--error-600)" : "var(--ink-200)"};
 
   border-radius: 14px;
   box-sizing: border-box;
@@ -35,9 +37,11 @@ export const ActionButton = styled.button`
   border: none;
   border-radius: 50%;
 
-  background: ${({ $download }) => ($download ? "#B5A46B" : "#FFFFFF")};
+  background: ${({ $download }) =>
+    $download ? "var(--gold-500)" : "var(--ink-0)"};
 
-  color: ${({ $download }) => ($download ? "#172A4D" : "#607087")};
+  color: ${({ $download }) =>
+    $download ? "var(--ink-950)" : "var(--ink-600)"};
 
   cursor: pointer;
 
@@ -50,7 +54,7 @@ export const ActionButton = styled.button`
   }
 
   &:focus-visible {
-    outline: 2px solid #172a4d;
+    outline: 2px solid var(--ink-600);
     outline-offset: 3px;
   }
 `;
@@ -68,7 +72,7 @@ export const FileInfo = styled.div`
 export const FileName = styled.span`
   width: 100%;
 
-  color: #172a4d;
+  color: var(--ink-900);
   /* font-size: var(--font-size); */
   font-size: 14px;
   line-height: 1.5;
@@ -83,7 +87,7 @@ export const FileName = styled.span`
 export const FileSize = styled.span`
   width: 100%;
 
-  color: ${({ $error }) => ($error ? "#B74740" : "#9295A0")};
+  color: ${({ $error }) => ($error ? "var(--error-600)" : "var(--ink-500)")};
 
   /* font-size: var(--font-size-sm); */
   font-size: 11px;
@@ -104,9 +108,9 @@ export const FileType = styled.div`
   height: 44px;
 
   border-radius: 13px;
-  background: #172a4d;
+  background: var(--ink-900);
 
-  color: #d7c88d;
+  color: var(--gold-400);
   font-size: 14px;
   font-weight: 500;
 `;
@@ -119,8 +123,9 @@ export const UploadTrack = styled.div`
 
   height: 3px;
   overflow: hidden;
+  flex-shrink: 0;
 
-  background: #e5e1d8;
+  background: var(--ink-200);
   border-radius: 10px;
 `;
 
@@ -129,8 +134,9 @@ export const UploadIndicator = styled.div`
   height: 100%;
   width: 40%;
 
-  background: #b5a46b;
+  background: var(--gold-500);
   border-radius: inherit;
+  flex-shrink: 0;
 
   animation: indeterminate 1.2s linear infinite;
 
