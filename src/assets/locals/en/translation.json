@@ -2,6 +2,12 @@
   "topBar": {
     "switchLanguage": "العربية"
   },
+  "sideBar": {
+    "title": "Service Portal",
+    "subtitle": "Admin Dashboard",
+    "menu": "Menu",
+    "collapse": "Collapse"
+  },
   "nav": {
     "home": "Home",
     "services": "Services",

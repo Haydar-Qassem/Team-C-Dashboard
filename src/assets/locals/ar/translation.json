@@ -2,6 +2,12 @@
   "topBar": {
     "switchLanguage": "English"
   },
+  "sideBar": {
+    "title": "بوابة الخدمات",
+    "subtitle": "لوحة الإدارة",
+    "menu": "القائمة",
+    "collapse": "طيّ القائمة"
+  },
   "nav": {
     "home": "الرئيسية",
     "services": "الخدمات",
