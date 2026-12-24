@@ -51,5 +51,34 @@
     "approved": "مقبول",
     "rejected": "مرفوض",
     "moreInfo": "بحاجة إلى معلومات"
+  },
+
+  "login": {
+    "form": {
+      "onlyStaff": "للموظفين فقط",
+      "title": "تسجيل دخول الموظفين",
+      "description": "استخدم بيانات حسابك الوظيفي للمتابعة.",
+      "email": "البريد الوظيفي",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "rememberMe": "تذكّرني",
+      "forgotPassword": "هل نسيت كلمة المرور؟",
+      "login": "تسجيل الدخول",
+      "note": "لا يوجد تسجيل ذاتي — يُنشئ مدير النظام حسابات الموظفين."
+    },
+    "brandPanel": {
+      "dashboard": "لوحة الإدارة",
+      "title": "أدِر الطلبات\nباحترافية وهدوء.",
+      "subtitle": "راجع طلبات المستفيدين، واتخذ القرارات، وتابع الأداء من مكان واحد.",
+      "stats": {
+        "ariaLabel": "إحصائيات البوابة",
+        "acceptanceRate": "معدل القبول",
+        "averageResponse": "متوسط الرد",
+        "hoursUnit": "h",
+        "requestsThisYear": "طلب هذا العام"
+      }
+    }
   }
 }
