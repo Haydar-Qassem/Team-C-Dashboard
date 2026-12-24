@@ -1,11 +1,83 @@
 {
+  "topBar": {
+    "switchLanguage": "العربية"
+  },
+  "sideBar": {
+    "title": "Service Portal",
+    "subtitle": "Admin Dashboard",
+    "menu": "Menu",
+    "collapse": "Collapse"
+  },
   "nav": {
     "home": "Home",
+    "services": "Services",
+    "myRequests": "My requests",
+    "about": "About",
+    "login": "Log in",
+    "register": "Create account",
+    "notifications": "Notifications",
+    "logout": "Log out",
+    "brandAlt": "Al Dandashi Educational Foundation",
+    "mainNavigation": "Main navigation",
     "profile": "Profile"
   },
-  "notFound": {
-    "pageTitle": "Page Not Found",
-    "title": "Page Not Found",
-    "description": "The page you are looking for might have been moved, deleted, or never existed."
+  "home": {
+    "pageTitle": "Home",
+    "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
+    "title": "All your services in one place"
+  },
+  "common": {
+    "loading": "Loading...",
+    "siteName": "Al Dandashi Educational Foundation",
+    "defaultDescription": "Integrated services portal for Al Dandashi Educational Foundation"
+  },
+
+  "footer": {
+    "portal": "Portal",
+    "foundation": "Foundation",
+    "contact": "Contact",
+    "programs": "Programs",
+    "news": "News",
+    "location": "Homs, Syria",
+    "copyright": "© {{year}} Al Dandashi Educational Foundation. All rights reserved.",
+    "legalNav": "Legal links",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms"
+  },
+
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "moreInfo": "More information needed"
+  },
+
+  "login": {
+    "form": {
+      "onlyStaff": "Staff only",
+      "title": "Staff sign in",
+      "description": "Use your work account details to continue.",
+      "email": "Work email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot your password?",
+      "login": "Sign in",
+      "note": "Self-registration is unavailable — staff accounts are created by the system administrator."
+    },
+    "brandPanel": {
+      "dashboard": "Admin dashboard",
+      "title": "Manage requests with confidence and clarity.",
+      "subtitle": "Review beneficiary requests, make decisions, and track performance from one place.",
+      "stats": {
+        "ariaLabel": "Portal statistics",
+        "acceptanceRate": "Acceptance rate",
+        "averageResponse": "Avg. response",
+        "hoursUnit": "h",
+        "requestsThisYear": "Requests this year"
+      }
+    }
   }
 }

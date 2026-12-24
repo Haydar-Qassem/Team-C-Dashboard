@@ -5,11 +5,7 @@ import { getLocalStorage, setLocalStorage } from "../../helpers/local-storage";
 import enTranslation from "./en/translation.json";
 import arTranslation from "./ar/translation.json";
 
-const savedLang =
-  getLocalStorage(environment.lang) ||
-  getLocalStorage(environment.localLang) ||
-  "en";
-
+const savedLang = getLocalStorage(environment.lang) || "ar";
 const initialLang = savedLang === "en" ? "en" : "ar";
 
 document.documentElement.dir = initialLang === "en" ? "ltr" : "rtl";
@@ -21,17 +17,16 @@ i18n.use(initReactI18next).init({
     ar: { translation: arTranslation },
   },
   lng: initialLang,
-  fallbackLng: "en",
+  fallbackLng: "ar",
   interpolation: {
     escapeValue: false,
   },
 });
 
 i18n.on("languageChanged", (lng) => {
-  const normalized = lng === "ar" ? "ar" : "en";
+  const normalized = lng?.startsWith("en") ? "en" : "ar";
   setLocalStorage(environment.lang, normalized);
-  setLocalStorage(environment.localLang, normalized);
-  document.documentElement.dir = normalized === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir = normalized === "en" ? "ltr" : "rtl";
   document.documentElement.lang = normalized;
 });
 
