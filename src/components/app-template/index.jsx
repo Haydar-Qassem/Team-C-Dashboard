@@ -3,7 +3,13 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import styled from "styled-components";
 
+import {
+  getLocalStorage,
+  setLocalStorage,
+} from "../../helpers/local-storage";
 import AdminSidebar from "../admin-sidebar";
+
+const SIDEBAR_COLLAPSED_STORAGE_KEY = "adminSidebarCollapsed";
 
 const AppShell = styled.div`
   display: flex;
@@ -14,18 +20,18 @@ const AppShell = styled.div`
   min-height: 0;
 
   overflow: hidden;
-  background: #f7f5ef;
+  background: var(--ink-0);
 `;
 
 const AppMain = styled.main`
-  display: flex;
+  /* display: flex; */
   flex: 1 1 0%;
 
-  flex-direction: column;
+  /* flex-direction: column; */
 
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
+  /* min-width: 0; */
+  /* min-height: 0; */
+  /* height: 100%; */
 
   overflow-x: hidden;
   overflow-y: auto;
@@ -40,7 +46,9 @@ const AppTemplate = ({
 }) => {
   const location = useLocation();
 
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => getLocalStorage(SIDEBAR_COLLAPSED_STORAGE_KEY) === true,
+  );
 
   const canonicalPath = path || location.pathname || "/";
 
@@ -49,7 +57,9 @@ const AppTemplate = ({
   const description = pageDescription || "Challenges React Project";
 
   const toggleSidebar = () => {
-    setSidebarCollapsed((previous) => !previous);
+    const nextCollapsed = !sidebarCollapsed;
+    setSidebarCollapsed(nextCollapsed);
+    setLocalStorage(SIDEBAR_COLLAPSED_STORAGE_KEY, nextCollapsed);
   };
 
   return (
