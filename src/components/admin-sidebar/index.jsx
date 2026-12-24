@@ -23,6 +23,8 @@ import {
   NavIndicator,
   SidebarFooter,
   UserCard,
+  UserDetails,
+  UserAvatar,
   UserInfo,
   UserName,
   UserRole,
@@ -59,7 +61,7 @@ const AdminSidebar = ({ collapsed, onToggle }) => {
   return (
     <Sidebar $collapsed={collapsed}>
       <Brand $collapsed={collapsed}>
-        <BrandText $collapsed={collapsed}>
+        <BrandText $collapsed={collapsed} aria-hidden={collapsed}>
           <strong>{t("sideBar.title")}</strong>
           <span>{t("sideBar.subtitle")}</span>
         </BrandText>
@@ -82,9 +84,15 @@ const AdminSidebar = ({ collapsed, onToggle }) => {
             </NavIcon>
 
             <NavLabel $collapsed={collapsed}>{label}</NavLabel>
-            {badge && !collapsed && <NavBadge>{badge}</NavBadge>}
-            {count !== undefined && !collapsed && (
-              <NavCount>{count}</NavCount>
+            {badge && (
+              <NavBadge $collapsed={collapsed} aria-hidden={collapsed}>
+                {badge}
+              </NavBadge>
+            )}
+            {count !== undefined && (
+              <NavCount $collapsed={collapsed} aria-hidden={collapsed}>
+                {count}
+              </NavCount>
             )}
           </NavItem>
         ))}
@@ -92,18 +100,17 @@ const AdminSidebar = ({ collapsed, onToggle }) => {
 
       <SidebarFooter>
         <UserCard $collapsed={collapsed}>
-          {!collapsed && (
-            <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <MaskedIcon src={logoutIcon} color="var(--ink-500)" size={18} />
+          <UserDetails $collapsed={collapsed}>
+            <MaskedIcon src={logoutIcon} color="var(--ink-500)" size={18} />
+            <UserInfo>
+              <UserName>سارة المحمد</UserName>
+              <UserRole>موظفة</UserRole>
+            </UserInfo>
+          </UserDetails>
 
-              <UserInfo>
-                <UserName>سارة المحمد</UserName>
-                <UserRole>موظفة</UserRole>
-              </UserInfo>
-            </div>
-          )}
-
-          <Avatar size="M" initials={"سم"} />
+          <UserAvatar $collapsed={collapsed}>
+            <Avatar size="M" initials={"سم"} />
+          </UserAvatar>
         </UserCard>
 
         <CollapseButton
@@ -114,7 +121,7 @@ const AdminSidebar = ({ collapsed, onToggle }) => {
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-expanded={!collapsed}
         >
-          <MaskedIcon src={collapseIcon} size={18} />
+          <MaskedIcon src={collapseIcon} size={18} className="collapse-icon" />
 
           <CollapseLabel $collapsed={collapsed}>
             {t("sideBar.collapse")}
