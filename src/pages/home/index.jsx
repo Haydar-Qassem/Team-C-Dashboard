@@ -8,13 +8,13 @@ import { DashboardPage, DashboardContent } from "./styles";
 import TopBar from "./components/topbar";
 import StatsOverview from "./components/stats-overview";
 import RequestsSection from "./components/requests-section";
-import { rows as sourceRows } from "../../constants/requests-table";
+import { rows as sourceRows } from "../../mock-data/requests-table";
 
 const HomePage = () => {
   const { t, i18n } = useTranslation();
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [statusOverrides, setStatusOverrides] = useState({});
+  const rows = sourceRows;
 
   const language = i18n.resolvedLanguage || i18n.language;
 
@@ -43,15 +43,6 @@ const HomePage = () => {
     console.log("TODO: call endpoint requests/statistics with method GET");
   };
 
-  const rows = sourceRows.map((row) => ({
-    ...row,
-    status: statusOverrides[row.id] ?? row.status,
-  }));
-
-  const updateRequestStatus = (id, status) => {
-    setStatusOverrides((current) => ({ ...current, [id]: status }));
-  };
-
   return (
     <AppTemplate pageTitle={t("home.pageTitle")} path={PathConstants.HOME}>
       <DashboardPage dir={i18n.dir()} className="container">
@@ -78,10 +69,9 @@ const HomePage = () => {
           />
 
           <RequestsSection
-            rows={rows}
+            rows={sourceRows}
             statusFilter={statusFilter}
             onStatusFilterChange={updateStatusFilter}
-            onRequestStatusChange={updateRequestStatus}
             searchQuery={searchQuery}
             onSearchQueryChange={updateSearchQuery}
             t={t}

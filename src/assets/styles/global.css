@@ -95,6 +95,7 @@
   --container-max: 1280px;
   --gutter-lg: 2rem;
   --gutter-sm: 0.5rem;
+  --gutter-card: 20px;
 }
 
 /* Base Reset */

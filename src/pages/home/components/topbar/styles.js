@@ -2,21 +2,17 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 
 export const HeaderBar = styled.header`
-  width: 100%;
   min-height: 72px;
-  padding: 0 32px;
+  background: var(--ink-50);
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
-  gap: 20px;
-  background: var(--ink-50);
-
-  @media (max-width: 768px) {
-    padding: 16px;
-    flex-direction: column-reverse;
-    align-items: stretch;
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
   }
 `;
 
