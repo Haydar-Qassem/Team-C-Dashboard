@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   Chip,
   FileInfo,
@@ -44,23 +45,28 @@ function FileChip({
   fileName,
   fileSize,
   fileType = "PDF",
-  status = "remove",
+  status = "download",
   progress = 0,
-  errorMessage = "الملف أكبر من 10 ميغابايت",
+  errorMessage,
   onDownload,
   onRemove,
 }) {
+  const { t } = useTranslation();
   const isError = status === "error";
   const isUploading = status === "uploading";
   const isDownload = status === "download";
+  const displayedErrorMessage =
+    errorMessage || t("requestDetails.fileTooLarge");
 
   const formatSize = (size) => {
     if (typeof size === "string") return size;
     if (size == null) return "";
 
     return size >= 1024
-      ? `${(size / 1024).toFixed(1)} ميغابايت`
-      : `${size} كيلوبايت`;
+      ? t("requestDetails.fileSizeMegabytes", {
+          size: (size / 1024).toFixed(1),
+        })
+      : t("requestDetails.fileSizeKilobytes", { size });
   };
 
   return (
@@ -74,9 +80,9 @@ function FileChip({
 
         <FileSize $error={isError} dir="auto">
           {isError
-            ? errorMessage
+            ? displayedErrorMessage
             : isUploading
-              ? `جار الرفع... ${progress}%`
+              ? t("requestDetails.fileUploading", { progress })
               : formatSize(fileSize)}
         </FileSize>
 
@@ -91,7 +97,11 @@ function FileChip({
         type="button"
         $download={isDownload}
         onClick={isDownload ? onDownload : onRemove}
-        aria-label={isDownload ? "Download file" : "Remove file"}
+        aria-label={
+          isDownload
+            ? t("requestDetails.fileDownload")
+            : t("requestDetails.fileRemove")
+        }
       >
         {isDownload ? <DownloadIcon /> : <CloseIcon />}
       </ActionButton>

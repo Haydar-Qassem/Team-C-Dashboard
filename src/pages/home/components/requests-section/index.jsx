@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   FiArrowLeft,
   FiCalendar,
@@ -6,20 +7,17 @@ import {
   FiChevronRight,
   FiDownload,
   FiSearch,
-  FiX,
 } from "react-icons/fi";
 import Avatar from "../../../../components/common/Avatar";
 import StatusBadge from "../../../../components/common/StatusBadge";
 import { STATUS } from "../../../../constants/Statuses";
+import PathConstants from "../../../../routes/pathConstants";
 import {
   ApplicantEmail,
   ApplicantInfo,
   ApplicantName,
   DateFilter,
   DateSelect,
-  DetailsDialog,
-  DetailsOverlay,
-  DialogClose,
   DownloadButton,
   EmptyState,
   FilterButton,
@@ -33,9 +31,7 @@ import {
   ReviewAction,
   SearchField,
   SearchInput,
-  StatusField,
   StatusFilters,
-  StatusSelect,
   TableCell,
   TableFooter,
   TableHeader,
@@ -79,14 +75,13 @@ function RequestsSection({
   rows = [],
   statusFilter,
   onStatusFilterChange,
-  onRequestStatusChange,
   searchQuery,
   onSearchQueryChange,
   t,
 }) {
   const [dateRange, setDateRange] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedRequestId, setSelectedRequestId] = useState(null);
+  const navigate = useNavigate();
 
   const filters = [
     { key: "all", count: rows.length },
@@ -109,8 +104,6 @@ function RequestsSection({
   );
   const firstRecord = rows.length ? (visiblePage - 1) * pageSize + 1 : 0;
   const lastRecord = Math.min(visiblePage * pageSize, rows.length);
-  const selectedRequest = rows.find((row) => row.id === selectedRequestId);
-
   const downloadCsv = () => {
     const headers = [
       t("home.table.id"),
@@ -251,7 +244,14 @@ function RequestsSection({
                 <TableCell>
                   <ReviewAction
                     type="button"
-                    onClick={() => setSelectedRequestId(row.id)}
+                    onClick={() =>
+                      navigate(
+                        PathConstants.REQUEST_DETAILS.replace(
+                          ":id",
+                          encodeURIComponent(row.id),
+                        ),
+                      )
+                    }
                   >
                     {t("home.review")}
                     <FiArrowLeft aria-hidden="true" />
@@ -314,49 +314,6 @@ function RequestsSection({
         </Pagination>
       </TableFooter>
 
-      {selectedRequest && (
-        <DetailsOverlay onClick={() => setSelectedRequestId(null)}>
-          <DetailsDialog
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="request-dialog-title"
-            onClick={(event) => event.stopPropagation()}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") setSelectedRequestId(null);
-            }}
-          >
-            <DialogClose
-              type="button"
-              aria-label={t("home.close")}
-              onClick={() => setSelectedRequestId(null)}
-            >
-              <FiX />
-            </DialogClose>
-            <h2 id="request-dialog-title">
-              {t("home.requestDetails")} {selectedRequest.id}
-            </h2>
-            <ApplicantName>{selectedRequest.name}</ApplicantName>
-            <ApplicantEmail>{selectedRequest.email}</ApplicantEmail>
-            <p>{selectedRequest.service}</p>
-            <p>{selectedRequest.date}</p>
-            <StatusField>
-              <span>{t("home.changeStatus")}</span>
-              <StatusSelect
-                value={selectedRequest.status}
-                onChange={(event) =>
-                  onRequestStatusChange(selectedRequest.id, event.target.value)
-                }
-              >
-                {statuses.map((status) => (
-                  <option key={status} value={status}>
-                    {t(`home.status.${status}`)}
-                  </option>
-                ))}
-              </StatusSelect>
-            </StatusField>
-          </DetailsDialog>
-        </DetailsOverlay>
-      )}
     </RequestsPanel>
   );
 }
