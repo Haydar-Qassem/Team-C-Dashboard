@@ -8,24 +8,7 @@
     "menu": "Menu",
     "collapse": "Collapse"
   },
-  "nav": {
-    "home": "Home",
-    "services": "Services",
-    "myRequests": "My requests",
-    "about": "About",
-    "login": "Log in",
-    "register": "Create account",
-    "notifications": "Notifications",
-    "logout": "Log out",
-    "brandAlt": "Al Dandashi Educational Foundation",
-    "mainNavigation": "Main navigation",
-    "profile": "Profile"
-  },
-  "home": {
-    "pageTitle": "Home",
-    "pageDescription": "Integrated services portal for Al Dandashi Educational Foundation",
-    "title": "All your services in one place"
-  },
+
   "common": {
     "loading": "Loading...",
     "siteName": "Al Dandashi Educational Foundation",
@@ -78,6 +61,95 @@
         "hoursUnit": "h",
         "requestsThisYear": "Requests this year"
       }
+    }
+  },
+
+  "nav": {
+    "home": "Home",
+    "profile": "Profile"
+  },
+
+  "notFound": {
+    "pageTitle": "Page Not Found",
+    "title": "Page Not Found",
+    "description": "The page you are looking for might have been moved, deleted, or never existed."
+  },
+
+  "home": {
+    "pageTitle": "Requests",
+    "breadcrumb": "Admin Dashboard / Requests",
+    "quickSearch": "Quick search...",
+    "notifications": "Notifications",
+    "pendingNotifications": "Pending requests to review: {{count}}",
+    "noPendingNotifications": "No pending requests.",
+    "viewPending": "Review pending",
+    "viewProfile": "Open profile",
+    "changeLanguage": "Change language",
+    "userName": "Mona Al Hassan",
+    "userRole": "System Administrator",
+    "dateRange": "Filter by submission date",
+    "dateRanges": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "90": "Last 90 days",
+      "all": "All time"
+    },
+    "download": "Download filtered requests as CSV",
+    "searchRequests": "Search by name or number",
+    "unassigned": "Unassigned",
+    "review": "Review",
+    "recordCount": "Showing {{from}}–{{to}} of {{total}} requests",
+    "pagination": "Request pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageNumber": "Page {{page}}",
+    "noResults": "No requests match your filters.",
+    "requestDetails": "Request details",
+    "changeStatus": "Change status",
+    "close": "Close",
+    "stats": {
+      "total": {
+        "label": "All requests",
+        "note": "Current local records"
+      },
+      "pending": {
+        "label": "Pending review",
+        "note": "{{count}} currently pending"
+      },
+      "info": {
+        "label": "Needs information",
+        "note": "{{count}} awaiting information"
+      },
+      "approved": {
+        "label": "Approved",
+        "note": "{{percentage}}% of current records"
+      },
+      "rejected": {
+        "label": "Rejected",
+        "note": "{{count}} rejected"
+      }
+    },
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "info": "Needs info",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "status": {
+      "pending": "Pending review",
+      "info": "Needs information",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "table": {
+      "id": "Request ID",
+      "applicant": "Applicant",
+      "service": "Service",
+      "date": "Submission date",
+      "employee": "Employee",
+      "status": "Status",
+      "action": " "
     }
   }
 }

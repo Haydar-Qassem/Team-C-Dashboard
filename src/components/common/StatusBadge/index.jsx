@@ -32,13 +32,13 @@ const StatusBadge = ({ status = STATUS.PENDING, ...props }) => {
 
   return (
     <BadgeWrapper $status={status} {...props}>
-      <span>{t(label)}</span>
-
       <span
         className="badge-icon"
         aria-hidden="true"
         style={{ "--icon-url": `url("${icon}")` }}
       />
+
+      <span>{t(label)}</span>
     </BadgeWrapper>
   );
 };
