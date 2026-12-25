@@ -151,5 +151,9 @@
       "status": "الحالة",
       "action": " "
     }
+  },
+
+  "requestDetails": {
+    "pageTitle": "تفاصيل الطلب"
   }
 }

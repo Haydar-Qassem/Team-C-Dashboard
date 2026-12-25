@@ -8,7 +8,7 @@ import { DashboardPage, DashboardContent } from "./styles";
 import TopBar from "./components/topbar";
 import StatsOverview from "./components/stats-overview";
 import RequestsSection from "./components/requests-section";
-import { rows as sourceRows } from "../../constants/requests-table";
+import { rows as sourceRows } from "../../mock-data/requests-table";
 
 const HomePage = () => {
   const { t, i18n } = useTranslation();

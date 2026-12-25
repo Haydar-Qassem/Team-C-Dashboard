@@ -151,5 +151,9 @@
       "status": "Status",
       "action": " "
     }
+  },
+
+  "requestDetails": {
+    "pageTitle": "Request Details"
   }
 }
