@@ -182,6 +182,8 @@
     "characterCount": "{{count}} / {{max}}",
     "confirmRejection": "تأكيد الرفض",
     "rejectConfirmTitle": "تأكيد رفض الطلب",
+    "finalDecision": "القرار النهائي",
+    "onlyAvailableToStaff": "متاح لمدير النظام فقط",
     "rejectConfirmDescription": "سيتم إشعار المستفيد {{name}} برفض الطلب مع السبب أدناه. لا يمكن التراجع عن هذا القرار بعد التأكيد.",
     "confirmRejectFinal": "نعم، رفض الطلب",
     "confirmApproval": "تأكيد القبول",

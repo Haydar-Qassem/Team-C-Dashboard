@@ -85,6 +85,8 @@ export const requestDetails = [
     id: "REQ-2040",
     status: STATUS.APPROVED,
     submittedAt: "08 ديسمبر 2026 · 11:20 ص",
+    decisionMaker: "سارة المحمد",
+    decisionAt: "2026-12-10",
 
     serviceName: "منحة التفوق الدراسي",
 

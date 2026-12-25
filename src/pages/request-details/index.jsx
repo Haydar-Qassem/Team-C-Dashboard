@@ -59,6 +59,28 @@ const statusDecisionMap = {
   [STATUS.PENDING]: "approved",
 };
 
+const getLocalDate = () => {
+  const date = new Date();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${date.getFullYear()}-${month}-${day}`;
+};
+
+const getDecisionMaker = (request) => {
+  if (request.decisionMaker) return request.decisionMaker;
+  if (request.details.assignedTo !== "لم يتم التعيين") {
+    return request.details.assignedTo;
+  }
+
+  for (let index = request.timeline.length - 1; index >= 0; index -= 1) {
+    const item = request.timeline[index];
+    if (item.variant === "staff" && item.name) return item.name;
+  }
+
+  return "";
+};
+
 const RequestDetails = () => {
   const { id } = useParams();
   const { t, i18n } = useTranslation();
@@ -108,11 +130,16 @@ const RequestDetails = () => {
   };
 
   const updateRequestStatus = (nextStatus, reason = decisionReason) => {
-    setRequest((current) => ({
-      ...current,
-      status: nextStatus,
-      decisionReason: reason,
-    }));
+    setRequest((current) => {
+      const decision = {
+        status: nextStatus,
+        decisionReason: reason,
+        decisionMaker: getDecisionMaker(current),
+        decisionAt: getLocalDate(),
+      };
+
+      return { ...current, ...decision };
+    });
 
     setDecisionReason(reason);
     console.log(`status changed to ${nextStatus}`);
@@ -274,6 +301,8 @@ const RequestDetails = () => {
 
                 <DecisionPanel
                   status={request.status}
+                  decisionMaker={getDecisionMaker(request)}
+                  decisionAt={request.decisionAt}
                   selectedDecision={selectedDecision}
                   onDecisionChange={setSelectedDecision}
                   reason={decisionReason}

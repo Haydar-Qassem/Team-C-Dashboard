@@ -187,6 +187,8 @@
     "confirmApproval": "Confirm approval",
     "sendInformationRequest": "Send information request",
     "decisionNotice": "The beneficiary will be notified by email and in the app.",
+    "finalDecision": "Final decision",
+    "onlyAvailableToStaff": "Only available to system administrator",
     "requestInformation": "Request information",
     "service": "Service",
     "department": "Department",
