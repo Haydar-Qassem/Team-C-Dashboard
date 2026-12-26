@@ -226,6 +226,58 @@
         "paused_other": "{{count}} temporarily paused"
       },
       "addService": "Add service"
+    },
+    "table": {
+      "service": "Service",
+      "category": "Category",
+      "responseTime": "Response time",
+      "requests": "Requests",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "paused": "Paused",
+      "edit": "Edit service",
+      "moreActions": "More actions",
+      "toggleStatus": "Toggle service status",
+      "noResults": "No services match your search.",
+      "categories": {
+        "educational": "Educational",
+        "documents": "Documents",
+        "financial": "Financial",
+        "bookings": "Bookings"
+      },
+      "responseUnits": {
+        "workingDays": "{{count}} working days",
+        "days": "{{count}} days",
+        "day": "1 day",
+        "hours": "{{count}} hours"
+      }
+    },
+    "items": {
+      "1": {
+        "name": "Excellence Scholarship"
+      },
+      "2": {
+        "name": "Training enrollment"
+      },
+      "3": {
+        "name": "Completion certificate"
+      },
+      "4": {
+        "name": "Financial aid"
+      },
+      "5": {
+        "name": "Book lending"
+      },
+      "6": {
+        "name": "Academic consultation"
+      },
+      "7": {
+        "name": "Recommendation letter"
+      },
+      "8": {
+        "name": "Hall or lab booking"
+      }
     }
   }
 }
