@@ -207,5 +207,25 @@
     "fileRemove": "Remove file",
     "fileSizeMegabytes": "{{size}} MB",
     "fileSizeKilobytes": "{{size}} KB"
+  },
+
+  "services": {
+    "pageTitle": "Services",
+    "breadcrumb": "Admin dashboard / Services",
+    "header": {
+      "title_zero": "No services",
+      "title_one": "{{count}} service",
+      "title_other": "{{count}} services",
+      "subtitle": {
+        "active_zero": "0 active",
+        "active_one": "{{count}} active",
+        "active_other": "{{count}} active",
+
+        "paused_zero": "0 temporarily paused",
+        "paused_one": "{{count}} temporarily paused",
+        "paused_other": "{{count}} temporarily paused"
+      },
+      "addService": "Add service"
+    }
   }
 }

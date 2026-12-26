@@ -1,4 +1,20 @@
+import MaskedIcon from "../masked-icon";
 import { ButtonWrapper } from "./styles";
+
+const iconsizes = {
+  L: 20,
+  M: 18,
+  S: 16,
+};
+
+const iconcolors = {
+  primary: "var(--ink-950)",
+  dark: "var(--ink-0)",
+  outline: "var(--ink-900)",
+  ghost: "var(--ink-700)",
+  success: "var(--ink-0)",
+  danger: "var(--ink-0)",
+};
 
 function Button({
   children,
@@ -21,8 +37,16 @@ function Button({
       onClick={onClick}
       {...props}
     >
-      {icon && <span className="button-icon">{icon}</span>}
       {children}
+      {/* {icon && <span className="button-icon">{icon}</span>} */}
+      {icon && (
+        <MaskedIcon
+          className="button-icon"
+          src={icon}
+          size={iconsizes[size]}
+          color={iconcolors[variant]}
+        />
+      )}
     </ButtonWrapper>
   );
 }

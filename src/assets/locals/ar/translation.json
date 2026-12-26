@@ -207,5 +207,34 @@
     "fileRemove": "إزالة الملف",
     "fileSizeMegabytes": "{{size}} ميغابايت",
     "fileSizeKilobytes": "{{size}} كيلوبايت"
+  },
+
+  "services": {
+    "pageTitle": "الخدمات",
+    "breadcrumb": "لوحة الإدارة / الخدمات",
+    "header": {
+      "title_zero": "لا توجد خدمات",
+      "title_one": "خدمة واحدة",
+      "title_two": "خدمتان",
+      "title_few": "{{count}} خدمات",
+      "title_many": "{{count}} خدمة",
+      "title_other": "{{count}} خدمة",
+      "subtitle": {
+        "active_zero": "0 مفعّلة",
+        "active_one": "خدمة واحدة مفعّلة",
+        "active_two": "خدمتان مفعّلتان",
+        "active_few": "{{count}} خدمات مفعّلة",
+        "active_many": "{{count}} خدمة مفعّلة",
+        "active_other": "{{count}} مفعّلة",
+
+        "paused_zero": "0 موقوفة مؤقتاً",
+        "paused_one": "خدمة واحدة موقوفة مؤقتاً",
+        "paused_two": "خدمتان موقوفتان مؤقتاً",
+        "paused_few": "{{count}} خدمات موقوفة مؤقتاً",
+        "paused_many": "{{count}} خدمة موقوفة مؤقتاً",
+        "paused_other": "{{count}} موقوفة مؤقتاً"
+      },
+      "addService": "إضافة خدمة"
+    }
   }
 }
