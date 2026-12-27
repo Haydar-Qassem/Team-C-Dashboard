@@ -2,33 +2,33 @@ import styled from "styled-components";
 
 const variants = {
   primary: {
-    background: "#AD9A64",
-    color: "#15110D",
+    background: "var(--gold-500)",
+    color: "var(--ink-950)",
     border: "none",
   },
   dark: {
-    background: "#1F1A14",
-    color: "#FFFFFF",
+    background: "var(--ink-900)",
+    color: "var(--ink-0)",
     border: "none",
   },
   outline: {
     background: "transparent",
-    color: "#1F1A14",
-    border: "1.2px solid #CEC6BA",
+    color: "var(--ink-900)",
+    border: "1.2px solid var(--ink-300)",
   },
   ghost: {
     background: "transparent",
-    color: "#453C31",
+    color: "var(--ink-700)",
     border: "none",
   },
   success: {
-    background: "#2E7D5B",
-    color: "#FFFFFF",
+    background: "var(--success-600)",
+    color: "var(--ink-0)",
     border: "none",
   },
   danger: {
-    background: "#B83A32",
-    color: "#FFFFFF",
+    background: "var(--error-600)",
+    color: "var(--ink-0)",
     border: "none",
   },
 };
@@ -90,10 +90,10 @@ export const ButtonWrapper = styled.button`
   width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "fit-content")};
 
   .button-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: ${({ $size }) => (sizes[$size] || sizes.large).iconSize};
+    /* display: inline-flex; */
+    /* align-items: center; */
+    /* justify-content: center; */
+    /* font-size: ${({ $size }) => (sizes[$size] || sizes.large).iconSize}; */
   }
 
   &:hover:not(:disabled) {
