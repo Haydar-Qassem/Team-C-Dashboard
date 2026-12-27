@@ -1,0 +1,58 @@
+# Runs on every Pull Request, and on every push to main or develop.
+# On main and develop it also publishes that branch to its site: the server takes the branch
+# itself and builds it.
+# How it works and what the project needs: PIPELINE.md at the top of this repo.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+jobs:
+  build:
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is there a project yet?
+        id: project
+        run: |
+          if [ -f package.json ]; then
+            echo "found=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "There is no project at the top of this repo yet (no package.json). Nothing to build."
+          fi
+      - name: Install the packages
+        if: steps.project.outputs.found == 'yes'
+        run: |
+          install() {
+            if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          }
+          # npm skips a package marked "optional" without an error when its download fails.
+          # Build tools keep their Linux program in such a package, so look for those here.
+          missing() {
+            node -e '
+              const fs = require("fs");
+              let lock;
+              try { lock = JSON.parse(fs.readFileSync("package-lock.json")); } catch (e) { process.exit(0); }
+              const fits = (list, v) => !list || list.includes(v);
+              const gone = Object.entries(lock.packages || {}).filter(([p, i]) => p && i.optional
+                && fits(i.os, "linux") && fits(i.cpu, "x64") && fits(i.libc, "glibc") && !fs.existsSync(p)).map(([p]) => p);
+              if (gone.length) { console.log(gone.join("\n")); process.exit(1); }'
+          }
+          [ -f package-lock.json ] || echo "NOTE: package-lock.json is not in the repo. Commit it, so everyone gets the same packages."
+          install
+          if ! missing; then
+            echo "These packages did not arrive. Installing once more."
+            install
+            missing || echo "NOTE: still not there. If the build fails on one of them, run the pipeline again."
+          fi
+      - name: Build
+        if: steps.project.outputs.found == 'yes'
+        run: |
+          npm run build
+      - name: Publish (main and develop only)
+        if: steps.project.outputs.found == 'yes' && github.event_name == 'push'
+        run: |
+          curl -sS -N -X POST https://deploy.digisou-training.online/ \
+            -H "Authorization: Bearer ${{ secrets.DEPLOY_TOKEN }}" -H "Content-Type: application/json" \
+            -d '{"repo":"${{ github.repository }}","branch":"${{ github.ref_name }}","action":"deploy","actor":"${{ github.actor }}"}' | tee /tmp/deploy.log
+          grep -q "^RESULT: ok" /tmp/deploy.log
