@@ -22,7 +22,7 @@ export const ServicesTableWrapper = styled.div`
   th {
     height: 38px;
     padding: 8px 14px;
-    color: var(--ink-0);
+    color: var(--gold-300);
     font-size: 13px;
     font-weight: 600;
     text-align: center;

@@ -61,7 +61,7 @@ export const ServiceRowWrapper = styled.tr`
     span {
       color: var(--ink-500);
       font-size: 12px;
-      direction: ltr;
+      /* direction: ltr; */
       text-align: start;
     }
   }
@@ -72,9 +72,9 @@ export const ServiceRowWrapper = styled.tr`
     justify-content: center;
     min-width: 58px;
     padding: 3px 10px;
-    border: 1px solid #ded8c3;
+    border: 1px solid var(--gold-300);
     border-radius: 7px;
-    color: var(--ink-700);
+    color: var(--gold-800);
     font-size: 12px;
   }
 

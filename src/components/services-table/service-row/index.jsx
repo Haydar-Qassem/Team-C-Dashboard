@@ -49,18 +49,18 @@ function ServiceRow({ service, onToggleStatus, t }) {
         <div className="actions">
           <button
             type="button"
-            aria-label={t("services.table.edit")}
-            onClick={() => console.log("TODO: edit service", service.id)}
-          >
-            <MaskedIcon src={EditIcon} size={16} />
-          </button>
-
-          <button
-            type="button"
             aria-label={t("services.table.moreActions")}
             onClick={() => console.log("TODO: more actions", service.id)}
           >
             <MaskedIcon src={MoreIcon} size={16} />
+          </button>
+
+          <button
+            type="button"
+            aria-label={t("services.table.edit")}
+            onClick={() => console.log("TODO: edit service", service.id)}
+          >
+            <MaskedIcon src={EditIcon} size={16} />
           </button>
         </div>
       </td>
