@@ -66,8 +66,12 @@ export const DecisionPanel = styled.section`
       resize: none;
       overflow-y: auto;
 
-      scrollbar-width: thin;
-      scrollbar-color: var(--ink-300) transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
 
       /* resize: vertical; */
       background: transparent;

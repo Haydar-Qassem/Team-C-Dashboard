@@ -55,7 +55,7 @@ export const Card = styled.article`
           align-self: center;
           justify-content: center;
           min-width: 324px;
-          min-height: 105px;
+          /* min-height: 105px; */
           padding: 14px;
         `;
       case "featured":
@@ -63,7 +63,7 @@ export const Card = styled.article`
           flex-direction: column;
           align-self: flex-start;
           width: 420px;
-          min-height: 236px;
+          /* min-height: 236px; */
           padding: 24px;
         `;
       default:
@@ -72,7 +72,7 @@ export const Card = styled.article`
           flex-direction: column;
           align-self: flex-start;
           width: 340px;
-          min-height: 262px;
+          /* min-height: 262px; */
           padding: 24px;
         `;
     }

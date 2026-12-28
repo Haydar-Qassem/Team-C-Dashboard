@@ -13,6 +13,7 @@ import initialServices from "../../mock-data/services-page";
 import ServicesTable from "../../components/services-table/index";
 
 import { ServicesStyles } from "./styles";
+import EditServiceDrawer from "../../components/edit-service-drawer";
 
 function Services() {
   const { t, i18n } = useTranslation();
@@ -29,6 +30,22 @@ function Services() {
   const titleKey = getServiceHeaderKey("title", totalCount, language);
   const activeKey = getServiceHeaderKey("active", activeCount, language);
   const pausedKey = getServiceHeaderKey("paused", pausedCount, language);
+
+  const [editingService, setEditingService] = useState(null);
+
+  const openEditDrawer = (service) => {
+    setEditingService(service);
+  };
+
+  const saveServiceChanges = (updatedService) => {
+    setServices((currentServices) =>
+      currentServices.map((service) =>
+        service.id === updatedService.id ? updatedService : service,
+      ),
+    );
+
+    setEditingService(null);
+  };
 
   const toggleLanguage = () => {
     i18n.changeLanguage(language === "ar" ? "en" : "ar");
@@ -53,10 +70,8 @@ function Services() {
 
     if (!query) return true;
 
-    const translatedName = t(`services.items.${service.id}.name`).toLowerCase();
-
     return (
-      translatedName.includes(query) ||
+      service.name.toLowerCase().includes(query) ||
       service.englishName.toLowerCase().includes(query)
     );
   });
@@ -105,10 +120,19 @@ function Services() {
           <ServicesTable
             services={filteredServices}
             onToggleStatus={toggleServiceStatus}
+            onEditService={openEditDrawer}
+            language={language}
             t={t}
           />
         </div>
       </ServicesStyles>
+      {editingService && (
+        <EditServiceDrawer
+          service={editingService}
+          onClose={() => setEditingService(null)}
+          onSave={saveServiceChanges}
+        />
+      )}
     </AppTemplate>
   );
 }

@@ -7,12 +7,15 @@ import MaskedIcon from "../../../components/common/masked-icon";
 import EditIcon from "../../../assets/icons/edit.svg";
 import MoreIcon from "../../../assets/icons/more.svg";
 
-function ServiceRow({ service, onToggleStatus, t }) {
+function ServiceRow({ service, onToggleStatus, onEditService, language, t }) {
   const icon = SERVICE_ICONS[service.icon];
+
   const responseTime = t(
     `services.table.responseUnits.${service.responseUnit}`,
     { count: Number(service.responseTime) },
   );
+
+  const serviceName = language === "ar" ? service.name : service.englishName;
 
   return (
     <ServiceRowWrapper>
@@ -22,8 +25,7 @@ function ServiceRow({ service, onToggleStatus, t }) {
         </div>
 
         <div className="service-name">
-          <strong>{t(`services.items.${service.id}.name`)}</strong>
-          <span>{service.englishName}</span>
+          <strong>{serviceName}</strong>
         </div>
       </td>
 
@@ -58,7 +60,7 @@ function ServiceRow({ service, onToggleStatus, t }) {
           <button
             type="button"
             aria-label={t("services.table.edit")}
-            onClick={() => console.log("TODO: edit service", service.id)}
+            onClick={() => onEditService(service)}
           >
             <MaskedIcon src={EditIcon} size={16} />
           </button>

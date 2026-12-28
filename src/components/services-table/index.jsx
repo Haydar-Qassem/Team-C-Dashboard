@@ -1,7 +1,13 @@
 import ServiceRow from "./service-row";
 import { ServicesTableWrapper } from "./styles";
 
-function ServicesTable({ services, onToggleStatus, t }) {
+function ServicesTable({
+  services,
+  onToggleStatus,
+  onEditService,
+  language,
+  t,
+}) {
   return (
     <ServicesTableWrapper>
       <table>
@@ -24,6 +30,8 @@ function ServicesTable({ services, onToggleStatus, t }) {
               key={service.id}
               service={service}
               onToggleStatus={onToggleStatus}
+              onEditService={onEditService}
+              language={language}
               t={t}
             />
           ))}
