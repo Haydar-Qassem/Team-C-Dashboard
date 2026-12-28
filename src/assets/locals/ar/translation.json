@@ -1,0 +1,344 @@
+{
+  "topBar": {
+    "switchLanguage": "English"
+  },
+  "sideBar": {
+    "title": "بوابة الخدمات",
+    "subtitle": "لوحة الإدارة",
+    "menu": "القائمة",
+    "collapse": "طيّ القائمة"
+  },
+
+  "common": {
+    "loading": "جاري التحميل...",
+    "siteName": "مؤسسة الدندشي التعليمية",
+    "defaultDescription": "بوابة الخدمات المتكاملة لمؤسسة الدندشي التعليمية"
+  },
+
+  "footer": {
+    "portal": "البوابة",
+    "foundation": "المؤسسة",
+    "contact": "تواصل معنا",
+    "programs": "البرامج التعليمية",
+    "news": "الأخبار",
+    "location": "حمص، سوريا",
+    "copyright": "© {{year}} مؤسسة الدندشي التعليمية. جميع الحقوق محفوظة.",
+    "legalNav": "روابط قانونية",
+    "privacyPolicy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام"
+  },
+
+  "status": {
+    "pending": "قيد المراجعة",
+    "approved": "مقبول",
+    "rejected": "مرفوض",
+    "moreInfo": "بحاجة إلى معلومات"
+  },
+
+  "login": {
+    "form": {
+      "onlyStaff": "للموظفين فقط",
+      "title": "تسجيل دخول الموظفين",
+      "description": "استخدم بيانات حسابك الوظيفي للمتابعة.",
+      "email": "البريد الوظيفي",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "rememberMe": "تذكّرني",
+      "forgotPassword": "هل نسيت كلمة المرور؟",
+      "login": "تسجيل الدخول",
+      "note": "لا يوجد تسجيل ذاتي — يُنشئ مدير النظام حسابات الموظفين."
+    },
+    "brandPanel": {
+      "dashboard": "لوحة الإدارة",
+      "title": "أدِر الطلبات\nباحترافية وهدوء.",
+      "subtitle": "راجع طلبات المستفيدين، واتخذ القرارات، وتابع الأداء من مكان واحد.",
+      "stats": {
+        "ariaLabel": "إحصائيات البوابة",
+        "acceptanceRate": "معدل القبول",
+        "averageResponse": "متوسط الرد",
+        "hoursUnit": "h",
+        "requestsThisYear": "طلب هذا العام"
+      }
+    }
+  },
+
+  "nav": {
+    "home": "الصفحة الرئيسية",
+    "profile": "الملف الشخصي"
+  },
+
+  "notFound": {
+    "pageTitle": "الصفحة غير موجودة",
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها قد تكون نُقلت أو حُذفت أو غير موجودة."
+  },
+
+  "home": {
+    "pageTitle": "الطلبات",
+    "breadcrumb": "لوحة الإدارة / الطلبات",
+    "quickSearch": "بحث سريع...",
+    "notifications": "الإشعارات",
+    "pendingNotifications": "طلبات بحاجة إلى مراجعة: {{count}}",
+    "noPendingNotifications": "لا توجد طلبات قيد المراجعة.",
+    "viewPending": "مراجعة الطلبات المعلّقة",
+    "viewProfile": "فتح الملف الشخصي",
+    "changeLanguage": "تغيير اللغة",
+    "userName": "منى الحسن",
+    "userRole": "مدير النظام",
+    "dateRange": "التصفية حسب تاريخ التقديم",
+    "dateRanges": {
+      "7": "آخر 7 أيام",
+      "30": "آخر 30 يوماً",
+      "90": "آخر 90 يوماً",
+      "all": "كل الفترات"
+    },
+    "download": "تنزيل الطلبات المصفاة بصيغة CSV",
+    "searchRequests": "بحث بالاسم أو الرقم",
+    "unassigned": "غير معيّن",
+    "review": "مراجعة",
+    "recordCount": "عرض {{from}}–{{to}} من {{total}} طلب",
+    "pagination": "صفحات الطلبات",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "pageNumber": "الصفحة {{page}}",
+    "noResults": "لا توجد طلبات تطابق عوامل التصفية.",
+    "requestDetails": "تفاصيل الطلب",
+    "changeStatus": "تغيير الحالة",
+    "close": "إغلاق",
+    "stats": {
+      "total": {
+        "label": "جميع الطلبات",
+        "note": "السجلات المحلية الحالية"
+      },
+      "pending": {
+        "label": "قيد المراجعة",
+        "note": "{{count}} طلبات قيد المراجعة"
+      },
+      "info": {
+        "label": "بحاجة إلى معلومات",
+        "note": "{{count}} بانتظار المعلومات"
+      },
+      "approved": {
+        "label": "مقبولة",
+        "note": "{{percentage}}٪ من السجلات الحالية"
+      },
+      "rejected": {
+        "label": "مرفوضة",
+        "note": "{{count}} طلبات مرفوضة"
+      }
+    },
+    "filters": {
+      "all": "الكل",
+      "pending": "قيد المراجعة",
+      "info": "بحاجة إلى معلومات",
+      "approved": "مقبولة",
+      "rejected": "مرفوضة"
+    },
+    "status": {
+      "pending": "قيد المراجعة",
+      "info": "بحاجة إلى معلومات",
+      "approved": "مقبول",
+      "rejected": "مرفوض"
+    },
+    "table": {
+      "id": "رقم الطلب",
+      "applicant": "المستفيد",
+      "service": "الخدمة",
+      "date": "تاريخ التقديم",
+      "employee": "الموظف",
+      "status": "الحالة",
+      "action": " "
+    }
+  },
+
+  "requestDetails": {
+    "pageTitle": "تفاصيل الطلب",
+    "heading": "تفاصيل الطلب #{{id}}",
+    "breadcrumb": "لوحة الإدارة / الطلبات / #{{id}}",
+    "submittedAt": "قُدّم في {{date}}",
+    "beneficiary": "المستفيد",
+    "memberSince": "مستفيد منذ {{date}} · {{count}} طلبات سابقة",
+    "requestText": "نص الطلب",
+    "timeline": "سجل الطلب",
+    "timelineRoles": {
+      "staff": "موظفة",
+      "applicant": "مقدم الطلب"
+    },
+    "accepted": "تم قبول الطلب",
+    "acceptedDescription": "تمت الموافقة على هذا الطلب بنجاح.",
+    "rejected": "تم رفض الطلب",
+    "rejectedDescription": "تم رفض هذا الطلب.",
+    "editDecision": "تعديل القرار",
+    "decisionTitle": "اتخاذ القرار",
+    "decisionHint": "يُشترط كتابة رد عند الرفض أو طلب معلومات.",
+    "approve": "قبول الطلب",
+    "reject": "رفض الطلب",
+    "requestMoreInfo": "طلب معلومات إضافية",
+    "rejectionReason": "سبب الرفض",
+    "informationNeeded": "المعلومات المطلوبة",
+    "reasonPlaceholder": "اكتب السبب هنا...",
+    "characterCount": "{{count}} / {{max}}",
+    "confirmRejection": "تأكيد الرفض",
+    "rejectConfirmTitle": "تأكيد رفض الطلب",
+    "finalDecision": "القرار النهائي",
+    "onlyAvailableToStaff": "متاح لمدير النظام فقط",
+    "rejectConfirmDescription": "سيتم إشعار المستفيد {{name}} برفض الطلب مع السبب أدناه. لا يمكن التراجع عن هذا القرار بعد التأكيد.",
+    "confirmRejectFinal": "نعم، رفض الطلب",
+    "confirmApproval": "تأكيد القبول",
+    "sendInformationRequest": "إرسال طلب المعلومات",
+    "decisionNotice": "سيُشعَر المستفيد بالقرار عبر البريد والتطبيق.",
+    "requestInformation": "معلومات الطلب",
+    "service": "الخدمة",
+    "department": "القسم",
+    "assignedTo": "الموظف المسؤول",
+    "responseTime": "مدة الاستجابة",
+    "remainingTime": "الوقت المتبقي",
+    "modalTitle": "تعديل قرار الطلب",
+    "modalDescription": "اختر القرار الجديد لهذا الطلب.",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "confirmDecision": "تأكيد القرار",
+    "fileTooLarge": "الملف أكبر من 10 ميغابايت",
+    "fileUploading": "جار الرفع... {{progress}}%",
+    "fileDownload": "تنزيل الملف",
+    "fileDownloadError": "تعذّر تنزيل الملف التجريبي. حاول مرة أخرى.",
+    "fileRemove": "إزالة الملف",
+    "fileSizeMegabytes": "{{size}} ميغابايت",
+    "fileSizeKilobytes": "{{size}} كيلوبايت"
+  },
+
+  "services": {
+    "pageTitle": "الخدمات",
+    "breadcrumb": "لوحة الإدارة / الخدمات",
+    "header": {
+      "title_zero": "لا توجد خدمات",
+      "title_one": "خدمة واحدة",
+      "title_two": "خدمتان",
+      "title_few": "{{count}} خدمات",
+      "title_many": "{{count}} خدمة",
+      "title_other": "{{count}} خدمة",
+      "subtitle": {
+        "active_zero": "0 مفعّلة",
+        "active_one": "خدمة واحدة مفعّلة",
+        "active_two": "خدمتان مفعّلتان",
+        "active_few": "{{count}} خدمات مفعّلة",
+        "active_many": "{{count}} خدمة مفعّلة",
+        "active_other": "{{count}} مفعّلة",
+
+        "paused_zero": "0 موقوفة مؤقتاً",
+        "paused_one": "خدمة واحدة موقوفة مؤقتاً",
+        "paused_two": "خدمتان موقوفتان مؤقتاً",
+        "paused_few": "{{count}} خدمات موقوفة مؤقتاً",
+        "paused_many": "{{count}} خدمة موقوفة مؤقتاً",
+        "paused_other": "{{count}} موقوفة مؤقتاً"
+      },
+      "addService": "إضافة خدمة"
+    },
+    "table": {
+      "service": "الخدمة",
+      "category": "الفئة",
+      "responseTime": "مدة الاستجابة",
+      "requests": "الطلبات",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "active": "مفعّلة",
+      "paused": "موقوفة",
+      "edit": "تعديل الخدمة",
+      "moreActions": "خيارات إضافية",
+      "toggleStatus": "تغيير حالة الخدمة",
+      "noResults": "لا توجد خدمات تطابق البحث.",
+      "categories": {
+        "educational": "تعليمية",
+        "documents": "وثائق",
+        "financial": "مالية",
+        "bookings": "حجوزات"
+      },
+      "responseUnits": {
+        "workingDays": "{{count}} أيام عمل",
+        "days": "{{count}} أيام",
+        "day": "يوم واحد",
+        "hours": "{{count}} ساعة"
+      }
+    },
+    "items": {
+      "1": {
+        "name": "منحة التفوق الدراسي"
+      },
+      "2": {
+        "name": "التسجيل في دورة تدريبية"
+      },
+      "3": {
+        "name": "طلب شهادة إتمام"
+      },
+      "4": {
+        "name": "دعم مالي للطلاب"
+      },
+      "5": {
+        "name": "استعارة الكتب والمراجع"
+      },
+      "6": {
+        "name": "استشارة أكاديمية"
+      },
+      "7": {
+        "name": "خطاب توصية رسمي"
+      },
+      "8": {
+        "name": "حجز قاعة أو مختبر"
+      }
+    },
+    "drawer": {
+      "editLabel": "تعديل خدمة",
+      "close": "إغلاق",
+
+      "livePreview": "معاينة مباشرة",
+      "previewTitle": "كما تظهر للمستفيد",
+      "emptyPreview": "اسم الخدمة",
+      "emptyDescription": "وصف الخدمة",
+      "startRequest": "ابدأ الطلب",
+      "responseLabel": "الرد خلال",
+
+      "icon": "الأيقونة",
+      "responseTime": "مدة الاستجابة",
+      "status": "الحالة",
+      "languages": "اللغات",
+
+      "nameAr": "اسم الخدمة",
+      "nameEn": "Service name",
+
+      "descriptionAr": "وصف مختصر",
+      "descriptionEn": "Short description",
+
+      "detailedAr": "الوصف التفصيلي",
+      "detailedEn": "Detailed description",
+
+      "eligibilityAr": "شروط الأهلية",
+      "eligibilityEn": "Eligibility",
+
+      "requiredAr": "المعلومات المطلوبة",
+      "requiredEn": "Required information",
+
+      "units": {
+        "workingDays": "أيام عمل",
+        "days": "أيام",
+        "day": "يوم",
+        "hours": "ساعة"
+      },
+
+      "icons": {
+        "scholarship": "منحة دراسية",
+        "training": "دورة تدريبية",
+        "certificate": "شهادة",
+        "financialAid": "دعم مالي",
+        "library": "مكتبة",
+        "consultation": "استشارة",
+        "recommendation": "خطاب توصية",
+        "booking": "حجز"
+      },
+
+      "save": "حفظ التغييرات",
+      "cancel": "إلغاء"
+    }
+  }
+}
