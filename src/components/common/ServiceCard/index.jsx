@@ -25,6 +25,7 @@ function ServiceCard({
   // cards before determining how many digits to
   // display in the number
   number = "01",
+  icon,
   title,
   description,
   responseTime = "الرد خلال 10 أيام عمل",
@@ -69,7 +70,11 @@ function ServiceCard({
     >
       <Header>
         <IconWrapper>
-          <img src={GraduationCap} alt="" />
+          {icon ? (
+            <MaskedIcon src={icon} size={30} color="var(--ink-900)" />
+          ) : (
+            <img src={GraduationCap} alt="" />
+          )}
         </IconWrapper>
 
         <Number>{t(number)}</Number>

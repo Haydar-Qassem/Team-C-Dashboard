@@ -278,6 +278,58 @@
       "8": {
         "name": "Hall or lab booking"
       }
+    },
+    "drawer": {
+      "editLabel": "Edit service",
+      "close": "Close",
+
+      "livePreview": "Live preview",
+      "previewTitle": "As beneficiaries see it",
+      "emptyPreview": "Service name",
+      "emptyDescription": "Service description",
+      "startRequest": "Start request",
+      "responseLabel": "Response within",
+
+      "icon": "Icon",
+      "responseTime": "Response time",
+      "status": "Status",
+      "languages": "Languages",
+
+      "nameAr": "Arabic service name",
+      "nameEn": "Service name",
+
+      "descriptionAr": "Arabic short description",
+      "descriptionEn": "Short description",
+
+      "detailedAr": "Arabic detailed description",
+      "detailedEn": "Detailed description",
+
+      "eligibilityAr": "Arabic eligibility requirements",
+      "eligibilityEn": "Eligibility",
+
+      "requiredAr": "Arabic required information",
+      "requiredEn": "Required information",
+
+      "units": {
+        "workingDays": "Working days",
+        "days": "Days",
+        "day": "Day",
+        "hours": "Hours"
+      },
+
+      "icons": {
+        "scholarship": "Scholarship",
+        "training": "Training course",
+        "certificate": "Certificate",
+        "financialAid": "Financial aid",
+        "library": "Library",
+        "consultation": "Consultation",
+        "recommendation": "Recommendation letter",
+        "booking": "Booking"
+      },
+
+      "save": "Save changes",
+      "cancel": "Cancel"
     }
   }
 }

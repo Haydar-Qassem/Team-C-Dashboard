@@ -287,6 +287,58 @@
       "8": {
         "name": "حجز قاعة أو مختبر"
       }
+    },
+    "drawer": {
+      "editLabel": "تعديل خدمة",
+      "close": "إغلاق",
+
+      "livePreview": "معاينة مباشرة",
+      "previewTitle": "كما تظهر للمستفيد",
+      "emptyPreview": "اسم الخدمة",
+      "emptyDescription": "وصف الخدمة",
+      "startRequest": "ابدأ الطلب",
+      "responseLabel": "الرد خلال",
+
+      "icon": "الأيقونة",
+      "responseTime": "مدة الاستجابة",
+      "status": "الحالة",
+      "languages": "اللغات",
+
+      "nameAr": "اسم الخدمة",
+      "nameEn": "Service name",
+
+      "descriptionAr": "وصف مختصر",
+      "descriptionEn": "Short description",
+
+      "detailedAr": "الوصف التفصيلي",
+      "detailedEn": "Detailed description",
+
+      "eligibilityAr": "شروط الأهلية",
+      "eligibilityEn": "Eligibility",
+
+      "requiredAr": "المعلومات المطلوبة",
+      "requiredEn": "Required information",
+
+      "units": {
+        "workingDays": "أيام عمل",
+        "days": "أيام",
+        "day": "يوم",
+        "hours": "ساعة"
+      },
+
+      "icons": {
+        "scholarship": "منحة دراسية",
+        "training": "دورة تدريبية",
+        "certificate": "شهادة",
+        "financialAid": "دعم مالي",
+        "library": "مكتبة",
+        "consultation": "استشارة",
+        "recommendation": "خطاب توصية",
+        "booking": "حجز"
+      },
+
+      "save": "حفظ التغييرات",
+      "cancel": "إلغاء"
     }
   }
 }
