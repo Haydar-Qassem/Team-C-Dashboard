@@ -4,6 +4,7 @@ const PathConstants = {
   LOGIN: "/login",
   REQUEST_DETAILS: "/requests/:id",
   SERVICES: "/services",
+  STAFF_ACCOUNTS: "/staff",
 };
 
 export default PathConstants;

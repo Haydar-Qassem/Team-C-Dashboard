@@ -340,5 +340,119 @@
       "save": "حفظ التغييرات",
       "cancel": "إلغاء"
     }
+  },
+  "staffAccounts": {
+    "pageTitle": "حسابات الموظفين",
+    "breadcrumb": "لوحة الإدارة / حسابات الموظفين",
+    "header": {
+      "title_zero": "لا توجد حسابات",
+      "title_one": "حساب واحد",
+      "title_two": "حسابان",
+      "title_few": "{{count}} حسابات",
+      "title_many": "{{count}} حساباً",
+      "title_other": "{{count}} حساب",
+      "admins_zero": "0 مديرين",
+      "admins_one": "مدير واحد",
+      "admins_two": "مديران",
+      "admins_few": "{{count}} مديرين",
+      "admins_many": "{{count}} مديراً",
+      "admins_other": "{{count}} مدير",
+      "employees_zero": "0 موظفين",
+      "employees_one": "موظف واحد",
+      "employees_two": "موظفان",
+      "employees_few": "{{count}} موظفين",
+      "employees_many": "{{count}} موظفاً",
+      "employees_other": "{{count}} موظف",
+      "createAccount": "إنشاء حساب"
+    },
+    "table": {
+      "employee": "الموظف",
+      "role": "الدور",
+      "department": "القسم",
+      "lastLogin": "آخر دخول",
+      "status": "الحالة",
+      "actions": " ",
+      "edit": "تعديل الحساب",
+      "moreActions": "خيارات إضافية",
+      "disable": "تعطيل الحساب",
+      "activate": "تفعيل الحساب",
+      "noResults": "لا توجد حسابات تطابق البحث."
+    },
+    "roles": {
+      "admin": "مدير",
+      "employee": "موظف"
+    },
+    "status": {
+      "active": "نشط",
+      "disabled": "معطّل"
+    },
+    "departments": {
+      "generalAdministration": "الإدارة العامة",
+      "scholarships": "قسم المنح والدعم",
+      "training": "قسم التدريب",
+      "academicAffairs": "الشؤون الأكاديمية",
+      "library": "المكتبة",
+      "bookings": "الحجوزات"
+    },
+    "lastLogin": {
+      "now": "الآن",
+      "hourAgo": "قبل ساعة",
+      "yesterday": "أمس",
+      "threeDaysAgo": "قبل 3 أيام",
+      "weekAgo": "قبل أسبوع",
+      "never": "—"
+    },
+    "accounts": {
+      "mona": {
+        "name": "منى الحسن"
+      },
+      "sara": {
+        "name": "سارة المحمد"
+      },
+      "khaled": {
+        "name": "خالد الأيوبي"
+      },
+      "nour": {
+        "name": "نور الشامي"
+      },
+      "rami": {
+        "name": "رامي القاسم"
+      },
+      "dana": {
+        "name": "دانة الحلبي"
+      }
+    },
+    "modal": {
+      "close": "إغلاق",
+      "createEyebrow": "إضافة موظف جديد",
+      "editEyebrow": "إدارة حساب الموظف",
+      "createTitle": "إنشاء حساب موظف",
+      "editTitle": "تعديل حساب الموظف",
+      "firstName": "الاسم الأول",
+      "firstNamePlaceholder": "أدخل الاسم الأول",
+      "lastName": "اسم العائلة",
+      "lastNamePlaceholder": "أدخل اسم العائلة",
+      "email": "البريد الإلكتروني الوظيفي",
+      "emailPlaceholder": "name@aldandashi.org",
+      "role": "صلاحية الحساب",
+      "admin": "مدير النظام",
+      "adminDescription": "صلاحية كاملة للوصول إلى لوحة التحكم",
+      "employee": "موظف",
+      "employeeDescription": "الوصول إلى المهام المخصصة",
+      "temporaryPassword": "كلمة المرور المؤقتة",
+      "passwordPlaceholder": "أدخل كلمة المرور المؤقتة",
+      "generatePassword": "توليد كلمة مرور قوية",
+      "passwordHint": "يمكن للموظف تغييرها لاحقاً.",
+      "cancel": "إلغاء",
+      "create": "إنشاء الحساب",
+      "saveChanges": "حفظ التعديلات",
+      "validation": {
+        "firstName": "الاسم الأول مطلوب.",
+        "lastName": "اسم العائلة مطلوب.",
+        "email": "البريد الإلكتروني مطلوب.",
+        "emailInvalid": "أدخل بريداً إلكترونياً صحيحاً.",
+        "password": "كلمة المرور المؤقتة مطلوبة."
+      }
+    }
   }
 }
