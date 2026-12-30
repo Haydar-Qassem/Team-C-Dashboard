@@ -331,5 +331,21 @@
       "save": "Save changes",
       "cancel": "Cancel"
     }
+  },
+  "staffAccounts": {
+    "pageTitle": "Staff accounts",
+    "breadcrumb": "Admin dashboard / Staff accounts",
+    "header": {
+      "title_zero": "No accounts",
+      "title_one": "{{count}} account",
+      "title_other": "{{count}} accounts",
+      "admins_zero": "0 admins",
+      "admins_one": "{{count}} admin",
+      "admins_other": "{{count}} admins",
+      "employees_zero": "0 employees",
+      "employees_one": "{{count}} employee",
+      "employees_other": "{{count}} employees",
+      "createAccount": "Create account"
+    }
   }
 }

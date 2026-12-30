@@ -7,6 +7,7 @@ const ProfilePage = React.lazy(() => import("../pages/profile"));
 const LoginPage = React.lazy(() => import("../pages/login"));
 const RequestDetailsPage = React.lazy(() => import("../pages/request-details"));
 const ServicesPage = React.lazy(() => import("../pages/services"));
+const StaffAccountsPage = React.lazy(() => import("../pages/staff-accounts"));
 
 const routes = [
   { path: PathConstants.LOGIN, element: <LoginPage /> },
@@ -40,6 +41,14 @@ const routes = [
     element: (
       <ProtectedRoute>
         <ServicesPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: PathConstants.STAFF_ACCOUNTS,
+    element: (
+      <ProtectedRoute>
+        <StaffAccountsPage />
       </ProtectedRoute>
     ),
   },

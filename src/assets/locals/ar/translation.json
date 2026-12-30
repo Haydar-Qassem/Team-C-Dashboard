@@ -340,5 +340,30 @@
       "save": "حفظ التغييرات",
       "cancel": "إلغاء"
     }
+  },
+  "staffAccounts": {
+    "pageTitle": "حسابات الموظفين",
+    "breadcrumb": "لوحة الإدارة / حسابات الموظفين",
+    "header": {
+      "title_zero": "لا توجد حسابات",
+      "title_one": "حساب واحد",
+      "title_two": "حسابان",
+      "title_few": "{{count}} حسابات",
+      "title_many": "{{count}} حساباً",
+      "title_other": "{{count}} حساب",
+      "admins_zero": "0 مديرين",
+      "admins_one": "مدير واحد",
+      "admins_two": "مديران",
+      "admins_few": "{{count}} مديرين",
+      "admins_many": "{{count}} مديراً",
+      "admins_other": "{{count}} مدير",
+      "employees_zero": "0 موظفين",
+      "employees_one": "موظف واحد",
+      "employees_two": "موظفان",
+      "employees_few": "{{count}} موظفين",
+      "employees_many": "{{count}} موظفاً",
+      "employees_other": "{{count}} موظف",
+      "createAccount": "إنشاء حساب"
+    }
   }
 }
