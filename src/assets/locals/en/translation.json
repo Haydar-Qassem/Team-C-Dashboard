@@ -346,6 +346,95 @@
       "employees_one": "{{count}} employee",
       "employees_other": "{{count}} employees",
       "createAccount": "Create account"
+    },
+    "table": {
+      "employee": "Employee",
+      "role": "Role",
+      "department": "Department",
+      "lastLogin": "Last login",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit account",
+      "moreActions": "More actions",
+      "disable": "Disable account",
+      "activate": "Activate account",
+      "noResults": "No accounts match your search."
+    },
+    "roles": {
+      "admin": "Admin",
+      "employee": "Employee"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "departments": {
+      "generalAdministration": "General Administration",
+      "scholarships": "Scholarships & Financial Aid",
+      "training": "Training Department",
+      "academicAffairs": "Academic Affairs",
+      "library": "Library",
+      "bookings": "Bookings"
+    },
+    "lastLogin": {
+      "now": "Now",
+      "hourAgo": "1 hour ago",
+      "yesterday": "Yesterday",
+      "threeDaysAgo": "3 days ago",
+      "weekAgo": "1 week ago",
+      "never": "—"
+    },
+    "accounts": {
+      "mona": {
+        "name": "Mona Al Hassan"
+      },
+      "sara": {
+        "name": "Sara Al Mohammed"
+      },
+      "khaled": {
+        "name": "Khaled Al Ayoubi"
+      },
+      "nour": {
+        "name": "Nour Al Shami"
+      },
+      "rami": {
+        "name": "Rami Al Qassem"
+      },
+      "dana": {
+        "name": "Dana Al Halabi"
+      }
+    },
+    "modal": {
+      "close": "Close",
+      "createEyebrow": "NEW STAFF MEMBER",
+      "editEyebrow": "STAFF ACCOUNT",
+      "createTitle": "Create Staff Account",
+      "editTitle": "Edit Staff Account",
+      "firstName": "First Name",
+      "firstNamePlaceholder": "Enter first name",
+      "lastName": "Last Name",
+      "lastNamePlaceholder": "Enter last name",
+      "email": "Work Email",
+      "emailPlaceholder": "name@aldandashi.org",
+      "role": "Account Role",
+      "admin": "System Admin",
+      "adminDescription": "Full access to the dashboard",
+      "employee": "Employee",
+      "employeeDescription": "Access to assigned tasks",
+      "temporaryPassword": "Temporary Password",
+      "passwordPlaceholder": "Enter temporary password",
+      "generatePassword": "Generate strong password",
+      "passwordHint": "The employee can change it later.",
+      "cancel": "Cancel",
+      "create": "Create Account",
+      "saveChanges": "Save Changes",
+      "validation": {
+        "firstName": "First name is required.",
+        "lastName": "Last name is required.",
+        "email": "Email is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "password": "Temporary password is required."
+      }
     }
   }
 }
