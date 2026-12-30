@@ -19,6 +19,9 @@ export const Modal = styled.div`
   width: min(560px, 100%);
   max-height: min(90vh, 720px);
   overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 
   padding: 28px;
 
@@ -28,6 +31,10 @@ export const Modal = styled.div`
   box-shadow:
     0 4px 10px #1f1a140d,
     0 24px 60px #1f1a1424;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   @media (max-width: 560px) {
     padding: 20px;
