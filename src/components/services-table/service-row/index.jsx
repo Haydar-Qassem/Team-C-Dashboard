@@ -7,15 +7,13 @@ import MaskedIcon from "../../../components/common/masked-icon";
 import EditIcon from "../../../assets/icons/edit.svg";
 import MoreIcon from "../../../assets/icons/more.svg";
 
-function ServiceRow({ service, onToggleStatus, onEditService, language, t }) {
+function ServiceRow({ service, onToggleStatus, onEditService, t }) {
   const icon = SERVICE_ICONS[service.icon];
 
   const responseTime = t(
     `services.table.responseUnits.${service.responseUnit}`,
     { count: Number(service.responseTime) },
   );
-
-  const serviceName = language === "ar" ? service.name : service.englishName;
 
   return (
     <ServiceRowWrapper>
@@ -25,7 +23,10 @@ function ServiceRow({ service, onToggleStatus, onEditService, language, t }) {
         </div>
 
         <div className="service-name">
-          <strong>{serviceName}</strong>
+          <strong lang="ar">{service.name}</strong>
+          <span lang="en" dir="ltr">
+            {service.englishName}
+          </span>
         </div>
       </td>
 

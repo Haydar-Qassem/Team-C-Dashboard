@@ -1,47 +1,43 @@
+import DataTable from "../tables/data-table";
 import ServiceRow from "./service-row";
-import { ServicesTableWrapper } from "./styles";
 
 function ServicesTable({
-  services,
+  services = [],
   onToggleStatus,
   onEditService,
-  language,
   t,
+  loading = false,
+  error = null,
+  onRetry,
 }) {
+  const columns = [
+    { key: "service", label: t("services.table.service"), minWidth: "220px" },
+    { key: "category", label: t("services.table.category"), align: "center" },
+    { key: "responseTime", label: t("services.table.responseTime"), align: "center" },
+    { key: "requests", label: t("services.table.requests"), align: "center" },
+    { key: "status", label: t("services.table.status"), align: "center" },
+    { key: "actions", label: t("services.table.actions"), align: "center" },
+  ];
+
   return (
-    <ServicesTableWrapper>
-      <table>
-        <thead>
-          <tr>
-            <th>{t("services.table.service")}</th>
-            <th>{t("services.table.category")}</th>
-            <th>{t("services.table.responseTime")}</th>
-            <th>{t("services.table.requests")}</th>
-            <th>{t("services.table.status")}</th>
-            <th aria-label={t("services.table.actions")}>
-              {t("services.table.actions")}
-            </th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {services.map((service) => (
-            <ServiceRow
-              key={service.id}
-              service={service}
-              onToggleStatus={onToggleStatus}
-              onEditService={onEditService}
-              language={language}
-              t={t}
-            />
-          ))}
-        </tbody>
-      </table>
-
-      {services.length === 0 && (
-        <div className="empty-state">{t("services.table.noResults")}</div>
+    <DataTable
+      ariaLabel={t("services.table.service")}
+      columns={columns}
+      data={services}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      emptyTitle={t("services.table.noResults")}
+      renderRow={(service) => (
+        <ServiceRow
+          key={service.id}
+          service={service}
+          onToggleStatus={onToggleStatus}
+          onEditService={onEditService}
+          t={t}
+        />
       )}
-    </ServicesTableWrapper>
+    />
   );
 }
 

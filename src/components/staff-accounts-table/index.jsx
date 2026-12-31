@@ -2,24 +2,27 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import staffAccountsData from "../../mock-data/staff-accounts-page";
+import DataTable from "../tables/data-table";
 import AccountRow from "./account-row";
-import { StaffAccountsTableStyles } from "./styles";
 
-function StaffAccountsTable({ searchQuery = "", onEditAccount }) {
+function StaffAccountsTable({
+  searchQuery = "",
+  onEditAccount,
+  loading = false,
+  error = null,
+  onRetry,
+}) {
   const { t } = useTranslation();
-
   const [accounts, setAccounts] = useState(staffAccountsData);
   const [openMenuId, setOpenMenuId] = useState(null);
 
   const filteredAccounts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-
     if (!query) return accounts;
 
     return accounts.filter((account) => {
       const name = t(`staffAccounts.accounts.${account.nameKey}`);
       const department = t(`staffAccounts.departments.${account.department}`);
-
       return [name, account.email, department].some((value) =>
         value.toLowerCase().includes(query),
       );
@@ -27,8 +30,8 @@ function StaffAccountsTable({ searchQuery = "", onEditAccount }) {
   }, [accounts, searchQuery, t]);
 
   const toggleAccountStatus = (accountId) => {
-    setAccounts((currentAccounts) =>
-      currentAccounts.map((account) =>
+    setAccounts((current) =>
+      current.map((account) =>
         account.id === accountId
           ? {
               ...account,
@@ -37,63 +40,45 @@ function StaffAccountsTable({ searchQuery = "", onEditAccount }) {
           : account,
       ),
     );
-
     setOpenMenuId(null);
   };
 
-  const handleEdit = (account) => {
-    setOpenMenuId(null);
-    onEditAccount?.(account);
-  };
+  const columns = [
+    { key: "employee", label: t("staffAccounts.table.employee"), minWidth: "300px" },
+    { key: "role", label: t("staffAccounts.table.role"), minWidth: "110px" },
+    { key: "department", label: t("staffAccounts.table.department"), minWidth: "150px" },
+    { key: "lastLogin", label: t("staffAccounts.table.lastLogin"), minWidth: "130px" },
+    { key: "status", label: t("staffAccounts.table.status"), minWidth: "110px" },
+    { key: "actions", label: t("staffAccounts.table.actions"), align: "center", minWidth: "100px" },
+  ];
 
   return (
-    <StaffAccountsTableStyles>
-      <div className="table-card">
-        <div className="table-scroll">
-          <div className="table-header" role="row">
-            <div className="employee-column">
-              {t("staffAccounts.table.employee")}
-            </div>
-
-            <div>{t("staffAccounts.table.role")}</div>
-
-            <div>{t("staffAccounts.table.department")}</div>
-
-            <div>{t("staffAccounts.table.lastLogin")}</div>
-
-            <div>{t("staffAccounts.table.status")}</div>
-
-            <div className="actions-column">
-              {t("staffAccounts.table.actions")}
-            </div>
-          </div>
-
-          <div className="table-body">
-            {filteredAccounts.length > 0 ? (
-              filteredAccounts.map((account, index) => (
-                <AccountRow
-                  key={account.id}
-                  account={account}
-                  index={index}
-                  isMenuOpen={openMenuId === account.id}
-                  onToggleMenu={() =>
-                    setOpenMenuId((current) =>
-                      current === account.id ? null : account.id,
-                    )
-                  }
-                  onEdit={() => handleEdit(account)}
-                  onToggleStatus={() => toggleAccountStatus(account.id)}
-                />
-              ))
-            ) : (
-              <div className="empty-state">
-                {t("staffAccounts.table.noResults")}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </StaffAccountsTableStyles>
+    <DataTable
+      ariaLabel={t("staffAccounts.pageTitle")}
+      columns={columns}
+      data={filteredAccounts}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+      emptyTitle={t("staffAccounts.table.noResults")}
+      renderRow={(account, index) => (
+        <AccountRow
+          account={account}
+          index={index}
+          isMenuOpen={openMenuId === account.id}
+          onToggleMenu={() =>
+            setOpenMenuId((current) =>
+              current === account.id ? null : account.id,
+            )
+          }
+          onEdit={() => {
+            setOpenMenuId(null);
+            onEditAccount?.(account);
+          }}
+          onToggleStatus={() => toggleAccountStatus(account.id)}
+        />
+      )}
+    />
   );
 }
 
