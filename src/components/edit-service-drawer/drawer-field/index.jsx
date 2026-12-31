@@ -10,6 +10,7 @@ function DrawerField({
   multiline = false,
   rows = 3,
   type = "text",
+  required = false,
 }) {
   return (
     <DrawerFieldWrapper dir={dir}>
@@ -23,6 +24,7 @@ function DrawerField({
           placeholder={placeholder}
           rows={rows}
           dir="auto"
+          required={required}
         />
       ) : (
         <input
@@ -32,6 +34,7 @@ function DrawerField({
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           dir="auto"
+          required={required}
         />
       )}
     </DrawerFieldWrapper>

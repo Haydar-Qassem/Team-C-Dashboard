@@ -70,8 +70,8 @@ const toList = (value) =>
     .map((item) => item.trim())
     .filter(Boolean);
 
-function EditServiceDrawer({ service, onClose, onSave }) {
-  const { t } = useTranslation();
+function EditServiceDrawer({ service, isNew = false, onClose, onSave }) {
+  const { t, i18n } = useTranslation();
 
   const [form, setForm] = useState(() => createFormState(service));
 
@@ -126,6 +126,13 @@ function EditServiceDrawer({ service, onClose, onSave }) {
     onSave(updatedService);
   };
 
+  const serviceName = t(`services.items.${service.id}.name`, {
+    defaultValue:
+      (i18n.resolvedLanguage || i18n.language) === "ar"
+        ? service.name
+        : service.englishName,
+  });
+
   return (
     <DrawerOverlay onClick={onClose}>
       <DrawerPanel
@@ -136,10 +143,14 @@ function EditServiceDrawer({ service, onClose, onSave }) {
       >
         <DrawerHeader>
           <DrawerHeading>
-            <span>{t("services.drawer.editLabel")}</span>
+            <span>
+              {t(
+                isNew ? "services.drawer.addLabel" : "services.drawer.editLabel",
+              )}
+            </span>
 
             <h2 id="edit-service-title">
-              {t(`services.items.${service.id}.name`)}
+              {serviceName || t("services.drawer.newService")}
             </h2>
           </DrawerHeading>
 
@@ -254,6 +265,7 @@ function EditServiceDrawer({ service, onClose, onSave }) {
                 label={t("services.drawer.nameAr")}
                 value={form.name}
                 onChange={(value) => updateField("name", value)}
+                required={isNew}
               />
 
               <DrawerField
@@ -262,6 +274,7 @@ function EditServiceDrawer({ service, onClose, onSave }) {
                 dir="ltr"
                 value={form.englishName}
                 onChange={(value) => updateField("englishName", value)}
+                required={isNew}
               />
             </FieldsRow>
 
@@ -364,7 +377,7 @@ function EditServiceDrawer({ service, onClose, onSave }) {
 
           <DrawerFooter>
             <Button type="submit" variant="primary" size="large">
-              {t("services.drawer.save")}
+              {t(isNew ? "services.drawer.create" : "services.drawer.save")}
             </Button>
 
             <Button
