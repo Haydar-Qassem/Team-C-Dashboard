@@ -292,7 +292,9 @@
       }
     },
     "drawer": {
+      "addLabel": "Add service",
       "editLabel": "Edit service",
+      "newService": "New service",
       "close": "Close",
 
       "livePreview": "Live preview",
@@ -340,6 +342,7 @@
         "booking": "Booking"
       },
 
+      "create": "Create service",
       "save": "Save changes",
       "cancel": "Cancel"
     }
