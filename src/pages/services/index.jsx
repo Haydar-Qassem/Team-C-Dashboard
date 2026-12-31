@@ -121,7 +121,6 @@ function Services() {
             services={filteredServices}
             onToggleStatus={toggleServiceStatus}
             onEditService={openEditDrawer}
-            language={language}
             t={t}
           />
         </div>

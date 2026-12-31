@@ -62,7 +62,8 @@ export const ServiceRowWrapper = styled.tr`
       color: var(--ink-500);
       font-size: 12px;
       /* direction: ltr; */
-      text-align: start;
+      /* text-align: start; */
+      text-align: end;
     }
   }
 
