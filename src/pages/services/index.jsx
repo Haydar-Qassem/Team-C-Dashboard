@@ -11,6 +11,7 @@ import { getServiceHeaderKey } from "../../helpers/getServiceHeaderKey";
 
 import initialServices from "../../mock-data/services-page";
 import ServicesTable from "../../components/services-table/index";
+import { SERVICE_ICONS_NAMES } from "../../constants/service-icons";
 
 import { ServicesStyles } from "./styles";
 import EditServiceDrawer from "../../components/edit-service-drawer";
@@ -32,19 +33,52 @@ function Services() {
   const pausedKey = getServiceHeaderKey("paused", pausedCount, language);
 
   const [editingService, setEditingService] = useState(null);
+  const [isCreatingService, setIsCreatingService] = useState(false);
 
   const openEditDrawer = (service) => {
+    setIsCreatingService(false);
     setEditingService(service);
   };
 
+  const openAddDrawer = () => {
+    const nextId =
+      Math.max(0, ...services.map((service) => Number(service.id))) + 1;
+
+    setIsCreatingService(true);
+    setEditingService({
+      id: nextId,
+      name: "",
+      englishName: "",
+      icon: SERVICE_ICONS_NAMES.scholarship,
+      category: "educational",
+      responseTime: "1",
+      responseUnit: "day",
+      requests: 0,
+      isActive: true,
+      description: "",
+      englishDescription: "",
+      detailedDescription: "",
+      englishDetailedDescription: "",
+      eligibilityRequirements: [],
+      englishEligibilityRequirements: [],
+      requiredInformation: [],
+      englishRequiredInformation: [],
+    });
+  };
+
   const saveServiceChanges = (updatedService) => {
-    setServices((currentServices) =>
-      currentServices.map((service) =>
-        service.id === updatedService.id ? updatedService : service,
-      ),
-    );
+    if (isCreatingService) {
+      setServices((currentServices) => [...currentServices, updatedService]);
+    } else {
+      setServices((currentServices) =>
+        currentServices.map((service) =>
+          service.id === updatedService.id ? updatedService : service,
+        ),
+      );
+    }
 
     setEditingService(null);
+    setIsCreatingService(false);
   };
 
   const toggleLanguage = () => {
@@ -111,7 +145,7 @@ function Services() {
               variant="primary"
               size="M"
               icon={PlusIcon}
-              onClick={() => console.log("TODO: open add service modal")}
+              onClick={openAddDrawer}
             >
               {t("services.header.addService")}
             </Button>
@@ -128,7 +162,11 @@ function Services() {
       {editingService && (
         <EditServiceDrawer
           service={editingService}
-          onClose={() => setEditingService(null)}
+          isNew={isCreatingService}
+          onClose={() => {
+            setEditingService(null);
+            setIsCreatingService(false);
+          }}
           onSave={saveServiceChanges}
         />
       )}
