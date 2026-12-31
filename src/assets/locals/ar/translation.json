@@ -1,7 +1,19 @@
 {
+  "tables": {
+    "states": {
+      "loading": "جارٍ التحميل...",
+      "errorTitle": "تعذّر تحميل البيانات",
+      "errorDescription": "حدث خطأ ما، حاول مرة أخرى.",
+      "retry": "إعادة المحاولة",
+      "emptyTitle": "لا توجد بيانات",
+      "emptyDescription": "لا يوجد شيء لعرضه حالياً."
+    }
+  },
+
   "topBar": {
     "switchLanguage": "English"
   },
+
   "sideBar": {
     "title": "بوابة الخدمات",
     "subtitle": "لوحة الإدارة",
@@ -341,6 +353,7 @@
       "cancel": "إلغاء"
     }
   },
+
   "staffAccounts": {
     "pageTitle": "حسابات الموظفين",
     "breadcrumb": "لوحة الإدارة / حسابات الموظفين",

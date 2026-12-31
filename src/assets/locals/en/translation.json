@@ -1,7 +1,19 @@
 {
+  "tables": {
+    "states": {
+      "loading": "Loading...",
+      "errorTitle": "Couldn’t load the data",
+      "errorDescription": "Something went wrong. Please try again.",
+      "retry": "Try again",
+      "emptyTitle": "No data",
+      "emptyDescription": "There is nothing to show yet."
+    }
+  },
+
   "topBar": {
     "switchLanguage": "العربية"
   },
+
   "sideBar": {
     "title": "Service Portal",
     "subtitle": "Admin Dashboard",
@@ -332,6 +344,7 @@
       "cancel": "Cancel"
     }
   },
+
   "staffAccounts": {
     "pageTitle": "Staff accounts",
     "breadcrumb": "Admin dashboard / Staff accounts",
