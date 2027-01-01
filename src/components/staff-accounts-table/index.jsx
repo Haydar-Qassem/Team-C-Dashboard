@@ -3,19 +3,38 @@ import { useTranslation } from "react-i18next";
 
 import DataTable from "../tables/data-table";
 import AccountRow from "./account-row";
+import StaffAccountsToolbar from "./staff-accounts-toolbar";
+
+import { StaffAccountsTableStyles } from "./styles";
 
 function StaffAccountsTable({
   accounts = [],
+  departments = [],
+
+  searchQuery = "",
+  roleFilter = "",
+  statusFilter = "",
+  departmentFilter = "",
+
+  onSearchChange,
+  onRoleChange,
+  onStatusChange,
+  onDepartmentChange,
+  onClearFilters,
+
   onEditAccount,
   onToggleStatus,
+
   loading = false,
   error = null,
   refreshing = false,
   refreshError = null,
   onRetry,
+
   hasActiveFilters = false,
 }) {
   const { t, i18n } = useTranslation();
+
   const [openMenuId, setOpenMenuId] = useState(null);
 
   const language = i18n.resolvedLanguage || i18n.language;
@@ -24,7 +43,7 @@ function StaffAccountsTable({
     {
       key: "employee",
       label: t("staffAccounts.table.employee"),
-      minWidth: "300px",
+      minWidth: "240px",
     },
     {
       key: "role",
@@ -39,7 +58,7 @@ function StaffAccountsTable({
     {
       key: "phone",
       label: t("staffAccounts.table.phone"),
-      minWidth: "130px",
+      minWidth: "140px",
     },
     {
       key: "status",
@@ -55,39 +74,55 @@ function StaffAccountsTable({
   ];
 
   return (
-    <DataTable
-      ariaLabel={t("staffAccounts.pageTitle")}
-      columns={columns}
-      data={accounts}
-      loading={loading}
-      error={error}
-      refreshing={refreshing}
-      refreshError={refreshError}
-      onRetry={onRetry}
-      hasActiveFilters={hasActiveFilters}
-      noResultsTitle={t("staffAccounts.table.noResults")}
-      renderRow={(account, index) => (
-        <AccountRow
-          account={account}
-          index={index}
-          language={language}
-          isMenuOpen={openMenuId === account.id}
-          onToggleMenu={() =>
-            setOpenMenuId((current) =>
-              current === account.id ? null : account.id,
-            )
-          }
-          onEdit={() => {
-            setOpenMenuId(null);
-            onEditAccount?.(account);
-          }}
-          onToggleStatus={() => {
-            setOpenMenuId(null);
-            onToggleStatus?.(account);
-          }}
-        />
-      )}
-    />
+    <StaffAccountsTableStyles>
+      <StaffAccountsToolbar
+        searchQuery={searchQuery}
+        roleFilter={roleFilter}
+        statusFilter={statusFilter}
+        departmentFilter={departmentFilter}
+        departments={departments}
+        onSearchChange={onSearchChange}
+        onRoleChange={onRoleChange}
+        onStatusChange={onStatusChange}
+        onDepartmentChange={onDepartmentChange}
+        onClearFilters={onClearFilters}
+        hasActiveFilters={hasActiveFilters}
+      />
+
+      <DataTable
+        ariaLabel={t("staffAccounts.pageTitle")}
+        columns={columns}
+        data={accounts}
+        loading={loading}
+        error={error}
+        refreshing={refreshing}
+        refreshError={refreshError}
+        onRetry={onRetry}
+        hasActiveFilters={hasActiveFilters}
+        noResultsTitle={t("staffAccounts.table.noResults")}
+        renderRow={(account, index) => (
+          <AccountRow
+            account={account}
+            index={index}
+            language={language}
+            isMenuOpen={openMenuId === account.id}
+            onToggleMenu={() =>
+              setOpenMenuId((current) =>
+                current === account.id ? null : account.id,
+              )
+            }
+            onEdit={() => {
+              setOpenMenuId(null);
+              onEditAccount?.(account);
+            }}
+            onToggleStatus={() => {
+              setOpenMenuId(null);
+              onToggleStatus?.(account);
+            }}
+          />
+        )}
+      />
+    </StaffAccountsTableStyles>
   );
 }
 

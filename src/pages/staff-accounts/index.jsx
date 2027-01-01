@@ -13,14 +13,25 @@ import PathConstants from "../../routes/pathConstants";
 import PlusIcon from "../../assets/icons/plus.svg";
 import { StaffAccountsStyles } from "./styles";
 
-import { useStaffAccounts } from "../../hooks/staff/use-staff-accounts";
+import {
+  useStaffAccounts,
+  useStaffDepartments,
+} from "../../hooks/staff/use-staff-accounts";
 
 function StaffAccounts() {
   const { t, i18n } = useTranslation();
 
+  // Search and filters
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+  const [roleFilter, setRoleFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("");
 
+  // Pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 20;
+
+  // Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState("create");
   const [selectedAccount, setSelectedAccount] = useState(null);
@@ -30,10 +41,13 @@ function StaffAccounts() {
   const params = useMemo(
     () => ({
       search: searchQuery.trim(),
+      role: roleFilter,
+      status: statusFilter,
+      departmentId: departmentFilter,
       page: currentPage,
-      pageSize: 20,
+      pageSize,
     }),
-    [searchQuery, currentPage],
+    [searchQuery, roleFilter, statusFilter, departmentFilter, currentPage],
   );
 
   const {
@@ -46,21 +60,54 @@ function StaffAccounts() {
     refetch,
   } = useStaffAccounts(params);
 
+  const { data: departmentsData } = useStaffDepartments();
+
   const accounts = data?.results ?? [];
+  const departments = departmentsData?.departments ?? [];
+
   const totalPages = data?.total_pages ?? 0;
   const totalCount = data?.count ?? 0;
 
-  const hasActiveFilters = Boolean(searchQuery.trim());
+  const hasActiveFilters = Boolean(
+    searchQuery.trim() || roleFilter || statusFilter || departmentFilter,
+  );
 
+  // Language
   const toggleLanguage = () => {
     i18n.changeLanguage(language === "ar" ? "en" : "ar");
   };
 
+  // Search
   const handleSearchChange = (value) => {
     setSearchQuery(value);
     setCurrentPage(1);
   };
 
+  // Filters
+  const handleRoleChange = (value) => {
+    setRoleFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleStatusChange = (value) => {
+    setStatusFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleDepartmentChange = (value) => {
+    setDepartmentFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleClearFilters = () => {
+    setSearchQuery("");
+    setRoleFilter("");
+    setStatusFilter("");
+    setDepartmentFilter("");
+    setCurrentPage(1);
+  };
+
+  // Account modal
   const handleCreateAccount = () => {
     setModalMode("create");
     setSelectedAccount(null);
@@ -74,18 +121,18 @@ function StaffAccounts() {
   };
 
   const handleAccountSubmit = (formData) => {
-    // سيتم ربط الإنشاء والتعديل بـ useMutation عند تنفيذ
-    // endpoints الخاصة بهما.
     console.log("Account form:", formData);
     setIsModalOpen(false);
   };
 
   const handleToggleStatus = (account) => {
-    // لا تستخدم التبديل المحلي هنا.
-    // يجب تنفيذ deactivate/reactivate عبر useMutation
-    // وفق حالة الحساب الحالية.
     console.log("Toggle account status:", account);
   };
+
+  // Pagination summary
+  const firstRecord = totalCount ? (currentPage - 1) * pageSize + 1 : 0;
+
+  const lastRecord = Math.min(currentPage * pageSize, totalCount);
 
   return (
     <AppTemplate
@@ -98,8 +145,7 @@ function StaffAccounts() {
         language={language}
         direction={i18n.dir()}
         onToggleLanguage={toggleLanguage}
-        searchQuery={searchQuery}
-        onSearchQueryChange={handleSearchChange}
+        showSearch={false}
         t={t}
       />
 
@@ -126,6 +172,16 @@ function StaffAccounts() {
 
           <StaffAccountsTable
             accounts={accounts}
+            departments={departments}
+            searchQuery={searchQuery}
+            roleFilter={roleFilter}
+            statusFilter={statusFilter}
+            departmentFilter={departmentFilter}
+            onSearchChange={handleSearchChange}
+            onRoleChange={handleRoleChange}
+            onStatusChange={handleStatusChange}
+            onDepartmentChange={handleDepartmentChange}
+            onClearFilters={handleClearFilters}
             loading={isPending}
             error={isError && !data ? error : null}
             refreshing={isFetching && !isPending}
@@ -138,10 +194,12 @@ function StaffAccounts() {
 
           {totalPages > 1 && (
             <TablePagination
-              currentPage={currentPage}
+              currentPage={data?.page ?? currentPage}
               totalPages={totalPages}
               onPageChange={setCurrentPage}
               summary={t("staffAccounts.pagination.summary", {
+                from: firstRecord,
+                to: lastRecord,
                 total: totalCount,
               })}
               ariaLabel={t("staffAccounts.pagination.label")}

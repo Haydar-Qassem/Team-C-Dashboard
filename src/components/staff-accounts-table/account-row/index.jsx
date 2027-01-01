@@ -47,7 +47,7 @@ function AccountRow({
       </td>
 
       <td>
-        <span className={`role-badge ${isAdmin ? "admin" : "employee"}`}>
+        <span className={`role-badge ${account.role}`}>
           {isAdmin && <FiShield size={12} />}
           {t(`staffAccounts.roles.${account.role}`)}
         </span>
@@ -55,10 +55,12 @@ function AccountRow({
 
       <td>{departmentName || "—"}</td>
 
-      <td className="muted">{account.phone || "—"}</td>
+      <td className="muted">
+        <span dir="ltr">{account.phone || "—"}</span>
+      </td>
 
       <td>
-        <span className={`status ${isActive ? "active" : "disabled"}`}>
+        <span className={`status ${status}`}>
           <span className="status-dot" />
           {t(`staffAccounts.status.${status}`)}
         </span>

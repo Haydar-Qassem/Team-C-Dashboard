@@ -374,15 +374,32 @@
       "moreActions": "More actions",
       "disable": "Disable account",
       "activate": "Activate account",
-      "noResults": "No accounts match your search."
+      "noResults": "No accounts match your search.",
+      "phone": "Phone"
     },
     "roles": {
       "admin": "Admin",
-      "employee": "Employee"
+      "employee": "Employee",
+      "staff": "Staff"
     },
     "status": {
       "active": "Active",
-      "disabled": "Disabled"
+      "disabled": "Disabled",
+      "deactivated": "Deactivated"
+    },
+    "filters": {
+      "search": "Search name, email or phone...",
+      "role": "Filter by role",
+      "allRoles": "All roles",
+      "status": "Filter by status",
+      "allStatuses": "All statuses",
+      "department": "Filter by department",
+      "allDepartments": "All departments",
+      "clear": "Clear filters"
+    },
+    "pagination": {
+      "summary": "Showing {{from}}–{{to}} of {{total}} accounts",
+      "label": "Staff account pages"
     },
     "departments": {
       "generalAdministration": "General Administration",

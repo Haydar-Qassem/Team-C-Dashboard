@@ -51,11 +51,11 @@ function DataTable({
 
   return (
     <DataTableStyles className={className}>
-      {refreshing && hasData && (
+      {/* {refreshing && hasData && (
         <div className="table-refresh-indicator" role="status">
           {t("tables.states.refreshing")}
         </div>
-      )}
+      )} */}
 
       {refreshError && hasData && (
         <div className="table-refresh-error" role="alert">

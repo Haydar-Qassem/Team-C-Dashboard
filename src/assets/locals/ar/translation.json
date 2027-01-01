@@ -392,15 +392,32 @@
       "moreActions": "خيارات إضافية",
       "disable": "تعطيل الحساب",
       "activate": "تفعيل الحساب",
-      "noResults": "لا توجد حسابات تطابق البحث."
+      "noResults": "لا توجد حسابات تطابق البحث.",
+      "phone": "رقم الهاتف"
     },
     "roles": {
       "admin": "مدير",
-      "employee": "موظف"
+      "employee": "موظف",
+      "staff": "موظف"
     },
     "status": {
       "active": "نشط",
-      "disabled": "معطّل"
+      "disabled": "معطّل",
+      "deactivated": "غير نشط"
+    },
+    "filters": {
+      "search": "البحث بالاسم أو البريد أو الهاتف...",
+      "role": "تصفية حسب الدور",
+      "allRoles": "جميع الأدوار",
+      "status": "تصفية حسب الحالة",
+      "allStatuses": "جميع الحالات",
+      "department": "تصفية حسب القسم",
+      "allDepartments": "جميع الأقسام",
+      "clear": "مسح عوامل التصفية"
+    },
+    "pagination": {
+      "summary": "عرض {{from}}–{{to}} من أصل {{total}} حساب",
+      "label": "صفحات حسابات الموظفين"
     },
     "departments": {
       "generalAdministration": "الإدارة العامة",
