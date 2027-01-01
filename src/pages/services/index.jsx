@@ -9,31 +9,47 @@ import PlusIcon from "../../assets/icons/plus.svg";
 import TopBar from "../home/components/topbar";
 import { getServiceHeaderKey } from "../../helpers/getServiceHeaderKey";
 
-import initialServices from "../../mock-data/services-page";
-import ServicesTable from "../../components/services-table/index";
+import ServicesTable from "../../components/services-table";
 import { SERVICE_ICONS_NAMES } from "../../constants/service-icons";
 
 import { ServicesStyles } from "./styles";
 import EditServiceDrawer from "../../components/edit-service-drawer";
+import { useServices } from "../../hooks/services/use-services";
 
 function Services() {
   const { t, i18n } = useTranslation();
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [services, setServices] = useState(initialServices);
+  const [editingService, setEditingService] = useState(null);
+  const [isCreatingService, setIsCreatingService] = useState(false);
 
   const language = i18n.resolvedLanguage || i18n.language;
 
-  const activeCount = services.filter((service) => service.isActive).length;
-  const pausedCount = services.length - activeCount;
-  const totalCount = services.length;
+  const {
+    data,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    isRefetchError,
+    refetch,
+    saveService,
+    toggleServiceStatus,
+  } = useServices({
+    search: searchQuery,
+  });
+
+  const services = data?.results ?? [];
+
+  const totalCount = data?.total_count ?? 0;
+  const activeCount = data?.active_count ?? 0;
+  const pausedCount = data?.paused_count ?? 0;
 
   const titleKey = getServiceHeaderKey("title", totalCount, language);
-  const activeKey = getServiceHeaderKey("active", activeCount, language);
-  const pausedKey = getServiceHeaderKey("paused", pausedCount, language);
 
-  const [editingService, setEditingService] = useState(null);
-  const [isCreatingService, setIsCreatingService] = useState(false);
+  const activeKey = getServiceHeaderKey("active", activeCount, language);
+
+  const pausedKey = getServiceHeaderKey("paused", pausedCount, language);
 
   const openEditDrawer = (service) => {
     setIsCreatingService(false);
@@ -41,12 +57,10 @@ function Services() {
   };
 
   const openAddDrawer = () => {
-    const nextId =
-      Math.max(0, ...services.map((service) => Number(service.id))) + 1;
-
     setIsCreatingService(true);
+
     setEditingService({
-      id: nextId,
+      id: null,
       name: "",
       englishName: "",
       icon: SERVICE_ICONS_NAMES.scholarship,
@@ -66,49 +80,32 @@ function Services() {
     });
   };
 
-  const saveServiceChanges = (updatedService) => {
-    if (isCreatingService) {
-      setServices((currentServices) => [...currentServices, updatedService]);
-    } else {
-      setServices((currentServices) =>
-        currentServices.map((service) =>
-          service.id === updatedService.id ? updatedService : service,
-        ),
-      );
-    }
+  const saveServiceChanges = async (updatedService) => {
+    try {
+      await saveService({
+        service: updatedService,
+        isNew: isCreatingService,
+      });
 
-    setEditingService(null);
-    setIsCreatingService(false);
+      setEditingService(null);
+      setIsCreatingService(false);
+    } catch (error) {
+      // Keep the drawer open so the user can retry.
+      console.error("Failed to save service:", error);
+    }
+  };
+
+  const handleToggleServiceStatus = async (serviceId) => {
+    try {
+      await toggleServiceStatus(serviceId);
+    } catch (error) {
+      console.error("Failed to update service status:", error);
+    }
   };
 
   const toggleLanguage = () => {
     i18n.changeLanguage(language === "ar" ? "en" : "ar");
   };
-
-  const updateSearchQuery = (query) => {
-    setSearchQuery(query);
-  };
-
-  const toggleServiceStatus = (serviceId) => {
-    setServices((currentServices) =>
-      currentServices.map((service) =>
-        service.id === serviceId
-          ? { ...service, isActive: !service.isActive }
-          : service,
-      ),
-    );
-  };
-
-  const filteredServices = services.filter((service) => {
-    const query = searchQuery.trim().toLowerCase();
-
-    if (!query) return true;
-
-    return (
-      service.name.toLowerCase().includes(query) ||
-      service.englishName.toLowerCase().includes(query)
-    );
-  });
 
   return (
     <AppTemplate
@@ -122,7 +119,7 @@ function Services() {
         direction={i18n.dir()}
         onToggleLanguage={toggleLanguage}
         searchQuery={searchQuery}
-        onSearchQueryChange={updateSearchQuery}
+        onSearchQueryChange={setSearchQuery}
         t={t}
       />
 
@@ -152,13 +149,20 @@ function Services() {
           </div>
 
           <ServicesTable
-            services={filteredServices}
-            onToggleStatus={toggleServiceStatus}
+            services={services}
+            loading={isPending}
+            error={isError ? error : null}
+            refreshing={isFetching && !isPending}
+            refreshError={isRefetchError ? error : null}
+            onRetry={refetch}
+            hasActiveFilters={Boolean(searchQuery)}
+            onToggleStatus={handleToggleServiceStatus}
             onEditService={openEditDrawer}
             t={t}
           />
         </div>
       </ServicesStyles>
+
       {editingService && (
         <EditServiceDrawer
           service={editingService}

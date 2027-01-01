@@ -1,4 +1,4 @@
-export const rows = [
+export const requestsData = [
   {
     id: "#REQ-2058",
     name: "سلمى العلي",

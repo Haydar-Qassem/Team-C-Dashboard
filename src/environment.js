@@ -8,7 +8,7 @@ const environment = {
   PENDING_PROFILE_KEY: "challenges_pending_profile", // change chanllenges into the project name
 
   // App Info
-  appName: "Challenges", // change chanllenges into the project name
+  appName: "AlDandashi Dashboard",
   siteUrl: import.meta.env.VITE_SITE_URL || "http://localhost:5173/",
 
   // API ENDPOINTS
@@ -16,8 +16,10 @@ const environment = {
   // auth
   profile: "profile",
 
+  staff: "manage/staff",
+
   // Base API URL;
-  // API_URL: "https://api-commerce.learnsou.com",
+  API_URL: import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1",
 };
 
 export default environment;

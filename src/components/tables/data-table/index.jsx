@@ -5,39 +5,76 @@ import TableState from "../table-state";
 import TableSkeleton from "../table-skeleton";
 import { DataTableStyles } from "./styles";
 
-/**
- * Shared table shell for Requests, Services and Staff Accounts.
- *
- * columns: [{ key, label, align?, width?, minWidth? }]
- * renderRow: (row, index) => a <tr> element
- */
 function DataTable({
   columns = [],
   data = [],
   renderRow,
   getRowKey = (row) => row.id,
+
   loading = false,
   error = null,
+  refreshing = false,
+  refreshError = null,
   onRetry,
+
+  hasActiveFilters = false,
   emptyTitle,
   emptyDescription,
+  noResultsTitle,
+  noResultsDescription,
+
   loadingRows = 5,
   ariaLabel,
   className,
 }) {
   const { t } = useTranslation();
-  const hasError = Boolean(error);
-  const isEmpty = !loading && !hasError && data.length === 0;
+
+  const hasData = data.length > 0;
+  const hasInitialError = Boolean(error) && !hasData;
+  const isInitialLoading = loading && !hasData;
+
+  const isNoResults = !loading && !error && !hasData && hasActiveFilters;
+
+  const isEmpty = !loading && !error && !hasData && !hasActiveFilters;
+
   const errorMessage =
-    (typeof error === "string" && error) ||
     error?.response?.data?.message ||
     error?.message ||
-    error?.data?.message ||
     t("tables.states.errorDescription");
+
+  const refreshErrorMessage =
+    refreshError?.response?.data?.message ||
+    refreshError?.message ||
+    t("tables.states.refreshErrorDescription");
+
+  const columnCount = Math.max(columns.length, 1);
 
   return (
     <DataTableStyles className={className}>
-      <div className="table-scroll" role="region" aria-label={ariaLabel} tabIndex={0}>
+      {refreshing && hasData && (
+        <div className="table-refresh-indicator" role="status">
+          {t("tables.states.refreshing")}
+        </div>
+      )}
+
+      {refreshError && hasData && (
+        <div className="table-refresh-error" role="alert">
+          <span>{refreshErrorMessage}</span>
+
+          {onRetry && (
+            <button type="button" onClick={onRetry}>
+              {t("tables.states.retry")}
+            </button>
+          )}
+        </div>
+      )}
+
+      <div
+        className="table-scroll"
+        role="region"
+        aria-label={ariaLabel}
+        tabIndex={0}
+      >
         <table>
           <thead>
             <tr>
@@ -57,15 +94,20 @@ function DataTable({
             </tr>
           </thead>
 
-          <tbody aria-live={loading || hasError || isEmpty ? "polite" : undefined}>
-            {loading ? (
+          <tbody aria-live="polite">
+            {isInitialLoading && (
               <>
-                <tr className="sr-only"><td colSpan={Math.max(columns.length, 1)}>{t("tables.states.loading")}</td></tr>
+                <tr className="sr-only">
+                  <td colSpan={columnCount}>{t("tables.states.loading")}</td>
+                </tr>
+
                 <TableSkeleton columns={columns.length} rows={loadingRows} />
               </>
-            ) : hasError ? (
+            )}
+
+            {hasInitialError && (
               <tr>
-                <td colSpan={Math.max(columns.length, 1)} className="state-cell">
+                <td colSpan={columnCount} className="state-cell">
                   <TableState
                     variant="error"
                     title={t("tables.states.errorTitle")}
@@ -75,22 +117,48 @@ function DataTable({
                   />
                 </td>
               </tr>
-            ) : isEmpty ? (
+            )}
+
+            {isEmpty && (
               <tr>
-                <td colSpan={Math.max(columns.length, 1)} className="state-cell">
+                <td colSpan={columnCount} className="state-cell">
                   <TableState
                     variant="empty"
                     title={emptyTitle || t("tables.states.emptyTitle")}
-                    description={emptyDescription || t("tables.states.emptyDescription")}
+                    description={
+                      emptyDescription || t("tables.states.emptyDescription")
+                    }
                   />
                 </td>
               </tr>
-            ) : (
+            )}
+
+            {isNoResults && (
+              <tr>
+                <td colSpan={columnCount} className="state-cell">
+                  <TableState
+                    variant="no-results"
+                    title={noResultsTitle || t("tables.states.noResultsTitle")}
+                    description={
+                      noResultsDescription ||
+                      t("tables.states.noResultsDescription")
+                    }
+                  />
+                </td>
+              </tr>
+            )}
+
+            {hasData &&
               data.map((row, index) => {
-                const renderedRow = renderRow ? renderRow(row, index) : (
+                const renderedRow = renderRow ? (
+                  renderRow(row, index)
+                ) : (
                   <tr>
                     {columns.map((column) => (
-                      <td key={column.key} className={`align-${column.align || "start"}`}>
+                      <td
+                        key={column.key}
+                        className={`align-${column.align || "start"}`}
+                      >
                         {row[column.key] ?? "—"}
                       </td>
                     ))}
@@ -98,10 +166,11 @@ function DataTable({
                 );
 
                 return isValidElement(renderedRow)
-                  ? cloneElement(renderedRow, { key: getRowKey(row) })
+                  ? cloneElement(renderedRow, {
+                      key: getRowKey(row),
+                    })
                   : renderedRow;
-              })
-            )}
+              })}
           </tbody>
         </table>
       </div>

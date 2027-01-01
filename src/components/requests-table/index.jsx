@@ -13,6 +13,9 @@ function RequestsTable({
   loading = false,
   error = null,
   onRetry,
+  refreshing = false,
+  refreshError = null,
+  hasActiveFilters = false,
 }) {
   const columns = [
     { key: "id", label: t("home.table.id"), width: FIRST_COLUMN },
@@ -31,8 +34,12 @@ function RequestsTable({
       data={requests}
       loading={loading}
       error={error}
+      refreshing={refreshing}
+      refreshError={refreshError}
       onRetry={onRetry}
-      emptyTitle={t("home.noResults")}
+      hasActiveFilters={hasActiveFilters}
+      emptyTitle={t("tables.states.emptyTitle")}
+      noResultsTitle={t("home.noResults")}
       renderRow={(request) => (
         <RequestRow request={request} onReview={onReviewRequest} t={t} />
       )}
