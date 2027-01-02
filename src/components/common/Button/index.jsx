@@ -1,11 +1,5 @@
 import MaskedIcon from "../masked-icon";
-import { ButtonWrapper } from "./styles";
-
-const iconsizes = {
-  L: 20,
-  M: 18,
-  S: 16,
-};
+import { ButtonWrapper, sizes } from "./styles";
 
 const iconcolors = {
   primary: "var(--ink-950)",
@@ -43,7 +37,7 @@ function Button({
         <MaskedIcon
           className="button-icon"
           src={icon}
-          size={iconsizes[size]}
+          size={(sizes[size] || sizes.large).iconSize}
           color={iconcolors[variant]}
         />
       )}

@@ -4,15 +4,15 @@ import { useNavigate } from "react-router-dom";
 import RequestsTable from "../../../../components/requests-table";
 import TablePagination from "../../../../components/tables/table-pagination";
 import { downloadCsv } from "../../../../helpers/download-csv";
+import { useRequests } from "../../../../hooks/requests/use-requests";
 import PathConstants from "../../../../routes/pathConstants";
 import RequestsToolbar from "../requests-toolbar";
+
 import { RequestsPanel } from "./styles";
 
-const statuses = ["pending", "info", "approved", "rejected"];
 const pageSize = 5;
 
 function RequestsSection({
-  rows = [],
   statusFilter,
   onStatusFilterChange,
   searchQuery,
@@ -20,24 +20,48 @@ function RequestsSection({
   t,
 }) {
   const [currentPage, setCurrentPage] = useState(1);
+
   const navigate = useNavigate();
 
-  const filters = [
-    { key: "all", count: rows.length },
-    ...statuses.map((key) => ({
-      key,
-      count: rows.filter((row) => row.status === key).length,
-    })),
-  ];
+  const {
+    data,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    isRefetchError,
+    refetch,
+  } = useRequests({
+    page: currentPage,
+    pageSize,
+    search: searchQuery,
+    status: statusFilter,
+  });
 
-  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
-  const visiblePage = Math.min(currentPage, totalPages);
-  const visibleRows = rows.slice(
-    (visiblePage - 1) * pageSize,
-    visiblePage * pageSize,
-  );
-  const firstRecord = rows.length ? (visiblePage - 1) * pageSize + 1 : 0;
-  const lastRecord = Math.min(visiblePage * pageSize, rows.length);
+  const requests = data?.results ?? [];
+
+  const totalPages = data?.total_pages ?? 0;
+  const totalCount = data?.count ?? 0;
+
+  const filters = [
+    { key: "all", count: data?.status_counts?.all ?? 0 },
+    {
+      key: "pending",
+      count: data?.status_counts?.pending ?? 0,
+    },
+    {
+      key: "info",
+      count: data?.status_counts?.info ?? 0,
+    },
+    {
+      key: "approved",
+      count: data?.status_counts?.approved ?? 0,
+    },
+    {
+      key: "rejected",
+      count: data?.status_counts?.rejected ?? 0,
+    },
+  ];
 
   const reviewRequest = (request) => {
     navigate(
@@ -48,12 +72,34 @@ function RequestsSection({
     );
   };
 
+  const handleStatusFilterChange = (status) => {
+    setCurrentPage(1);
+    onStatusFilterChange(status);
+  };
+
+  const handleSearchQueryChange = (query) => {
+    setCurrentPage(1);
+    onSearchQueryChange(query);
+  };
+
+  const clearFilters = () => {
+    handleSearchQueryChange("");
+    handleStatusFilterChange("all");
+  };
+
   const downloadRequests = () => {
-    const headers = ["id", "applicant", "service", "date", "employee", "status"];
+    const headers = [
+      "id",
+      "applicant",
+      "service",
+      "date",
+      "employee",
+      "status",
+    ];
 
     downloadCsv("requests.csv", [
       headers.map((key) => t(`home.table.${key}`)),
-      ...rows.map((row) => [
+      ...requests.map((row) => [
         row.id,
         row.name,
         row.service,
@@ -64,33 +110,44 @@ function RequestsSection({
     ]);
   };
 
+  const firstRecord = totalCount ? (currentPage - 1) * pageSize + 1 : 0;
+
+  const lastRecord = Math.min(currentPage * pageSize, totalCount);
+
   return (
     <RequestsPanel>
       <RequestsToolbar
         filters={filters}
         statusFilter={statusFilter}
-        onStatusFilterChange={onStatusFilterChange}
+        onStatusFilterChange={handleStatusFilterChange}
         searchQuery={searchQuery}
-        onSearchQueryChange={onSearchQueryChange}
+        onSearchQueryChange={handleSearchQueryChange}
         onDownload={downloadRequests}
-        isDownloadDisabled={rows.length === 0}
+        isDownloadDisabled={totalCount === 0 || isPending}
         t={t}
       />
 
       <RequestsTable
-        requests={visibleRows}
+        requests={requests}
+        loading={isPending}
+        error={isError ? error : null}
+        refreshing={isFetching && !isPending}
+        refreshError={isRefetchError ? error : null}
+        onRetry={refetch}
+        hasActiveFilters={Boolean(searchQuery || statusFilter !== "all")}
         onReviewRequest={reviewRequest}
+        onClearFilters={clearFilters}
         t={t}
       />
 
       <TablePagination
-        currentPage={visiblePage}
+        currentPage={data?.page ?? currentPage}
         totalPages={totalPages}
         onPageChange={setCurrentPage}
         summary={t("home.recordCount", {
           from: firstRecord,
           to: lastRecord,
-          total: rows.length,
+          total: totalCount,
         })}
         ariaLabel={t("home.pagination")}
         previousLabel={t("home.previousPage")}

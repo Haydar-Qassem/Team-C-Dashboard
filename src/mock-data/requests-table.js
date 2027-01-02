@@ -1,4 +1,4 @@
-export const rows = [
+export const requestsData = [
   {
     id: "#REQ-2058",
     name: "سلمى العلي",
@@ -80,6 +80,8 @@ export const rows = [
     status: "info",
   },
 ];
+
+// export const requestsData = [{}];
 
 export const rowsEn = [
   {

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-const variants = {
+export const variants = {
   primary: {
     background: "var(--gold-500)",
     color: "var(--ink-950)",
@@ -33,7 +33,7 @@ const variants = {
   },
 };
 
-const sizes = {
+export const sizes = {
   large: {
     height: "52px",
     padding: "0 28px",

@@ -31,6 +31,8 @@ function TopBar({
   onSearchQueryChange,
   pendingCount,
   onStatusFilterChange,
+
+  showSearch = true,
 }) {
   const searchInputRef = useRef(null);
   const [openPopover, setOpenPopover] = useState(null);
@@ -145,18 +147,20 @@ function TopBar({
             <span>{language === "ar" ? "AR" : "EN"}</span>
           </LanguageButton>
 
-          <QuickSearch>
-            <input
-              ref={searchInputRef}
-              type="search"
-              aria-label={t("home.quickSearch")}
-              placeholder={t("home.quickSearch")}
-              value={searchQuery}
-              onChange={(event) => onSearchQueryChange(event.target.value)}
-            />
-            <FiSearch />
-            <span className="shortcut">Ctrl/⌘ K</span>
-          </QuickSearch>
+          {showSearch && (
+            <QuickSearch>
+              <input
+                ref={searchInputRef}
+                type="search"
+                aria-label={t("home.quickSearch")}
+                placeholder={t("home.quickSearch")}
+                value={searchQuery}
+                onChange={(event) => onSearchQueryChange(event.target.value)}
+              />
+              <FiSearch />
+              <span className="shortcut">Ctrl/⌘ K</span>
+            </QuickSearch>
+          )}
         </HeaderTools>
       </div>
     </HeaderBar>

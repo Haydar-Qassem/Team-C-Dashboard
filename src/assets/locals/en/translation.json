@@ -5,8 +5,23 @@
       "errorTitle": "Couldn’t load the data",
       "errorDescription": "Something went wrong. Please try again.",
       "retry": "Try again",
+      "serverErrorDescription": "The server connection failed ({{status}}). The data shown may be out of date — please try again.",
+      "networkErrorDescription": "Couldn’t reach the server. Check your internet connection and try again.",
       "emptyTitle": "No data",
-      "emptyDescription": "There is nothing to show yet."
+      "emptyDescription": "There is nothing to show yet.",
+      "noResultsTitle": "No results found",
+      "noResultsDescription": "Try changing your search or filters.",
+      "clearFilters": "Clear filters",
+      "forbiddenTitle": "Access denied",
+      "forbiddenDescription": "You don't have permission to view this data.",
+      "refreshing": "Updating data...",
+      "refreshErrorDescription": "Could not update the data. Showing previously loaded results."
+    },
+    "refresh": {
+      "lastUpdated": "Last updated at {{time}}",
+      "notUpdated": "Not updated yet",
+      "action": "Refresh",
+      "updating": "Updating..."
     }
   },
 
@@ -88,6 +103,7 @@
   },
 
   "home": {
+    "errorTitle": "Couldn’t load requests",
     "pageTitle": "Requests",
     "breadcrumb": "Admin Dashboard / Requests",
     "quickSearch": "Quick search...",
@@ -374,15 +390,32 @@
       "moreActions": "More actions",
       "disable": "Disable account",
       "activate": "Activate account",
-      "noResults": "No accounts match your search."
+      "noResults": "No accounts match your search.",
+      "phone": "Phone"
     },
     "roles": {
       "admin": "Admin",
-      "employee": "Employee"
+      "employee": "Employee",
+      "staff": "Staff"
     },
     "status": {
       "active": "Active",
-      "disabled": "Disabled"
+      "disabled": "Disabled",
+      "deactivated": "Deactivated"
+    },
+    "filters": {
+      "search": "Search name, email or phone...",
+      "role": "Filter by role",
+      "allRoles": "All roles",
+      "status": "Filter by status",
+      "allStatuses": "All statuses",
+      "department": "Filter by department",
+      "allDepartments": "All departments",
+      "clear": "Clear filters"
+    },
+    "pagination": {
+      "summary": "Showing {{from}}–{{to}} of {{total}} accounts",
+      "label": "Staff account pages"
     },
     "departments": {
       "generalAdministration": "General Administration",

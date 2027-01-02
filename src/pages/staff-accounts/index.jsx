@@ -1,75 +1,139 @@
-
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import AppTemplate from "../../components/app-template";
 import Button from "../../components/common/Button";
 import StaffAccountsTable from "../../components/staff-accounts-table";
+import TablePagination from "../../components/tables/table-pagination";
 import StaffAccountModal from "../../components/modals/staff-account-modal";
 
-import staffAccountsData from "../../mock-data/staff-accounts-page";
-
 import TopBar from "../home/components/topbar";
-
 import PathConstants from "../../routes/pathConstants";
 
 import PlusIcon from "../../assets/icons/plus.svg";
-
 import { StaffAccountsStyles } from "./styles";
+
+import {
+  useStaffAccounts,
+  useStaffDepartments,
+} from "../../hooks/staff/use-staff-accounts";
 
 function StaffAccounts() {
   const { t, i18n } = useTranslation();
 
+  // Search and filters
   const [searchQuery, setSearchQuery] = useState("");
+  const [roleFilter, setRoleFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("");
 
-  // Modal state
+  // Pagination
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 20;
+
+  // Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState("create");
   const [selectedAccount, setSelectedAccount] = useState(null);
 
   const language = i18n.resolvedLanguage || i18n.language;
 
-  const adminCount = staffAccountsData.filter(
-    (account) => account.role === "admin"
-  ).length;
+  const params = useMemo(
+    () => ({
+      search: searchQuery.trim(),
+      role: roleFilter,
+      status: statusFilter,
+      departmentId: departmentFilter,
+      page: currentPage,
+      pageSize,
+    }),
+    [searchQuery, roleFilter, statusFilter, departmentFilter, currentPage],
+  );
 
-  const employeeCount = staffAccountsData.filter(
-    (account) => account.role === "employee"
-  ).length;
+  const {
+    data,
+    isPending,
+    isError,
+    error,
+    isFetching,
+    isRefetchError,
+    refetch,
+    dataUpdatedAt,
+  } = useStaffAccounts(params);
 
-  const totalCount = staffAccountsData.length;
+  const { data: departmentsData } = useStaffDepartments();
 
+  const accounts = data?.results ?? [];
+  const departments = departmentsData?.departments ?? [];
+
+  const totalPages = data?.total_pages ?? 0;
+  const totalCount = data?.count ?? 0;
+
+  const hasActiveFilters = Boolean(
+    searchQuery.trim() || roleFilter || statusFilter || departmentFilter,
+  );
+
+  // Language
   const toggleLanguage = () => {
     i18n.changeLanguage(language === "ar" ? "en" : "ar");
   };
 
-  // Open modal for creating an account
+  // Search
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
+  // Filters
+  const handleRoleChange = (value) => {
+    setRoleFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleStatusChange = (value) => {
+    setStatusFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleDepartmentChange = (value) => {
+    setDepartmentFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleClearFilters = () => {
+    setSearchQuery("");
+    setRoleFilter("");
+    setStatusFilter("");
+    setDepartmentFilter("");
+    setCurrentPage(1);
+  };
+
+  // Account modal
   const handleCreateAccount = () => {
     setModalMode("create");
     setSelectedAccount(null);
     setIsModalOpen(true);
   };
 
-  // Open modal for editing an account
   const handleEditAccount = (account) => {
     setModalMode("edit");
     setSelectedAccount(account);
     setIsModalOpen(true);
   };
 
-  // Handle modal submission
   const handleAccountSubmit = (formData) => {
-    if (modalMode === "create") {
-      console.log("Create account:", formData);
-    } else {
-      console.log("Update account:", {
-        ...selectedAccount,
-        ...formData,
-      });
-    }
-
+    console.log("Account form:", formData);
     setIsModalOpen(false);
   };
+
+  const handleToggleStatus = (account) => {
+    console.log("Toggle account status:", account);
+  };
+
+  // Pagination summary
+  const firstRecord = totalCount ? (currentPage - 1) * pageSize + 1 : 0;
+
+  const lastRecord = Math.min(currentPage * pageSize, totalCount);
 
   return (
     <AppTemplate
@@ -82,8 +146,7 @@ function StaffAccounts() {
         language={language}
         direction={i18n.dir()}
         onToggleLanguage={toggleLanguage}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
+        showSearch={false}
         t={t}
       />
 
@@ -96,18 +159,6 @@ function StaffAccounts() {
                   count: totalCount,
                 })}
               </h3>
-
-              <span>
-                {t("staffAccounts.header.admins", {
-                  count: adminCount,
-                })}
-
-                {" · "}
-
-                {t("staffAccounts.header.employees", {
-                  count: employeeCount,
-                })}
-              </span>
             </div>
 
             <Button
@@ -121,13 +172,49 @@ function StaffAccounts() {
           </div>
 
           <StaffAccountsTable
+            accounts={accounts}
+            departments={departments}
             searchQuery={searchQuery}
+            roleFilter={roleFilter}
+            statusFilter={statusFilter}
+            departmentFilter={departmentFilter}
+            onSearchChange={handleSearchChange}
+            onRoleChange={handleRoleChange}
+            onStatusChange={handleStatusChange}
+            onDepartmentChange={handleDepartmentChange}
+            onClearFilters={handleClearFilters}
+            loading={isPending}
+            error={isError && !data ? error : null}
+            // refreshing={isFetching && !isPending}
+            refreshError={isRefetchError ? error : null}
+            onRetry={refetch}
+            hasActiveFilters={hasActiveFilters}
             onEditAccount={handleEditAccount}
+            onToggleStatus={handleToggleStatus}
+            lastUpdatedAt={dataUpdatedAt}
+            refreshing={isFetching && !isPending}
+            onRefresh={() => refetch()}
           />
+
+          {totalPages > 1 && (
+            <TablePagination
+              currentPage={data?.page ?? currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              summary={t("staffAccounts.pagination.summary", {
+                from: firstRecord,
+                to: lastRecord,
+                total: totalCount,
+              })}
+              ariaLabel={t("staffAccounts.pagination.label")}
+              previousLabel={t("home.previousPage")}
+              nextLabel={t("home.nextPage")}
+              getPageLabel={(page) => t("home.pageNumber", { page })}
+            />
+          )}
         </div>
       </StaffAccountsStyles>
 
-      {/* Create / Edit Account Modal */}
       <StaffAccountModal
         isOpen={isModalOpen}
         mode={modalMode}

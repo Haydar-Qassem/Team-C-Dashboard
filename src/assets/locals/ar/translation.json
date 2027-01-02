@@ -5,8 +5,23 @@
       "errorTitle": "تعذّر تحميل البيانات",
       "errorDescription": "حدث خطأ ما، حاول مرة أخرى.",
       "retry": "إعادة المحاولة",
+      "serverErrorDescription": "حدث خطأ في الاتصال بالخادم ({{status}}). قد لا تكون البيانات المعروضة محدّثة — يرجى المحاولة مجدداً.",
+      "networkErrorDescription": "تعذّر الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم حاول مجدداً.",
       "emptyTitle": "لا توجد بيانات",
-      "emptyDescription": "لا يوجد شيء لعرضه حالياً."
+      "emptyDescription": "لا يوجد شيء لعرضه حالياً.",
+      "noResultsTitle": "لا توجد نتائج",
+      "noResultsDescription": "جرّب تغيير البحث أو عوامل التصفية.",
+      "clearFilters": "مسح عوامل التصفية",
+      "forbiddenTitle": "الوصول غير مسموح",
+      "forbiddenDescription": "ليس لديك صلاحية لعرض هذه البيانات.",
+      "refreshing": "جارٍ تحديث البيانات...",
+      "refreshErrorDescription": "تعذّر تحديث البيانات. يتم عرض البيانات التي حُمّلت سابقاً."
+    },
+    "refresh": {
+      "lastUpdated": "آخر تحديث {{time}}",
+      "notUpdated": "لم يتم التحديث بعد",
+      "action": "تحديث",
+      "updating": "جارٍ التحديث..."
     }
   },
 
@@ -88,6 +103,7 @@
   },
 
   "home": {
+    "errorTitle": "تعذّر تحميل الطلبات",
     "pageTitle": "الطلبات",
     "breadcrumb": "لوحة الإدارة / الطلبات",
     "quickSearch": "بحث سريع...",
@@ -392,15 +408,32 @@
       "moreActions": "خيارات إضافية",
       "disable": "تعطيل الحساب",
       "activate": "تفعيل الحساب",
-      "noResults": "لا توجد حسابات تطابق البحث."
+      "noResults": "لا توجد حسابات تطابق البحث.",
+      "phone": "رقم الهاتف"
     },
     "roles": {
       "admin": "مدير",
-      "employee": "موظف"
+      "employee": "موظف",
+      "staff": "موظف"
     },
     "status": {
       "active": "نشط",
-      "disabled": "معطّل"
+      "disabled": "معطّل",
+      "deactivated": "غير نشط"
+    },
+    "filters": {
+      "search": "البحث بالاسم أو البريد أو الهاتف...",
+      "role": "تصفية حسب الدور",
+      "allRoles": "جميع الأدوار",
+      "status": "تصفية حسب الحالة",
+      "allStatuses": "جميع الحالات",
+      "department": "تصفية حسب القسم",
+      "allDepartments": "جميع الأقسام",
+      "clear": "مسح عوامل التصفية"
+    },
+    "pagination": {
+      "summary": "عرض {{from}}–{{to}} من أصل {{total}} حساب",
+      "label": "صفحات حسابات الموظفين"
     },
     "departments": {
       "generalAdministration": "الإدارة العامة",

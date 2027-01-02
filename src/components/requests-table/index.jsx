@@ -13,6 +13,10 @@ function RequestsTable({
   loading = false,
   error = null,
   onRetry,
+  refreshing = false,
+  refreshError = null,
+  hasActiveFilters = false,
+  onClearFilters,
 }) {
   const columns = [
     { key: "id", label: t("home.table.id"), width: FIRST_COLUMN },
@@ -31,11 +35,18 @@ function RequestsTable({
       data={requests}
       loading={loading}
       error={error}
+      refreshing={refreshing}
+      refreshError={refreshError}
       onRetry={onRetry}
-      emptyTitle={t("home.noResults")}
+      hasActiveFilters={hasActiveFilters}
+      errorTitle={t("home.errorTitle")}
+      emptyTitle={t("tables.states.emptyTitle")}
+      noResultsTitle={t("home.noResults")}
       renderRow={(request) => (
         <RequestRow request={request} onReview={onReviewRequest} t={t} />
       )}
+      // noResultsActionLabel={t("staffAccounts.filters.clear")}
+      onNoResultsAction={onClearFilters}
     />
   );
 }

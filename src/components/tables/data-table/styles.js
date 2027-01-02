@@ -63,9 +63,19 @@ export const DataTableStyles = styled.div`
     border-bottom: 0;
   }
 
-  .align-center { text-align: center; }
-  .align-end { text-align: end; }
-  .align-start { text-align: start; }
+  tbody tr:has(> .state-cell):hover {
+    background: transparent;
+  }
+
+  .align-center {
+    text-align: center;
+  }
+  .align-end {
+    text-align: end;
+  }
+  .align-start {
+    text-align: start;
+  }
 
   .state-cell {
     padding: 0;
@@ -94,6 +104,44 @@ export const DataTableStyles = styled.div`
     th,
     td {
       padding-inline: 12px;
+    }
+  }
+
+  .table-refresh-indicator {
+    padding: 8px 16px;
+    color: var(--ink-500);
+    font-size: 12px;
+    background: var(--ink-50);
+    border-bottom: 1px solid var(--ink-100);
+  }
+
+  .table-refresh-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    color: #9f3f36;
+    background: #fbefed;
+    border-bottom: 1px solid #f2d5d1;
+    font-size: 12px;
+  }
+
+  .table-refresh-error button {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .table-refresh-error {
+      align-items: flex-start;
+      flex-direction: column;
     }
   }
 `;
