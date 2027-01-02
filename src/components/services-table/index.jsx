@@ -65,6 +65,9 @@ function ServicesTable({
           t={t}
         />
       )}
+      // noResultsTitle={t("services.table.noResults")}
+      // noResultsActionLabel={t("staffAccounts.filters.clear")}
+      // onNoResultsAction={onClearFilters}
     />
   );
 }

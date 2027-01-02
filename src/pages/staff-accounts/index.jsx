@@ -58,6 +58,7 @@ function StaffAccounts() {
     isFetching,
     isRefetchError,
     refetch,
+    dataUpdatedAt,
   } = useStaffAccounts(params);
 
   const { data: departmentsData } = useStaffDepartments();
@@ -184,12 +185,15 @@ function StaffAccounts() {
             onClearFilters={handleClearFilters}
             loading={isPending}
             error={isError && !data ? error : null}
-            refreshing={isFetching && !isPending}
+            // refreshing={isFetching && !isPending}
             refreshError={isRefetchError ? error : null}
             onRetry={refetch}
             hasActiveFilters={hasActiveFilters}
             onEditAccount={handleEditAccount}
             onToggleStatus={handleToggleStatus}
+            lastUpdatedAt={dataUpdatedAt}
+            refreshing={isFetching && !isPending}
+            onRefresh={() => refetch()}
           />
 
           {totalPages > 1 && (

@@ -31,6 +31,9 @@ function StaffAccountsTable({
   refreshError = null,
   onRetry,
 
+  lastUpdatedAt,
+  onRefresh,
+
   hasActiveFilters = false,
 }) {
   const { t, i18n } = useTranslation();
@@ -87,6 +90,9 @@ function StaffAccountsTable({
         onDepartmentChange={onDepartmentChange}
         onClearFilters={onClearFilters}
         hasActiveFilters={hasActiveFilters}
+        lastUpdatedAt={lastUpdatedAt}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
       />
 
       <DataTable
@@ -95,11 +101,16 @@ function StaffAccountsTable({
         data={accounts}
         loading={loading}
         error={error}
-        refreshing={refreshing}
+        // refreshing={refreshing}
         refreshError={refreshError}
         onRetry={onRetry}
         hasActiveFilters={hasActiveFilters}
         noResultsTitle={t("staffAccounts.table.noResults")}
+        noResultsActionLabel={t("staffAccounts.filters.clear")}
+        onNoResultsAction={onClearFilters}
+        lastUpdatedAt={lastUpdatedAt}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
         renderRow={(account, index) => (
           <AccountRow
             account={account}

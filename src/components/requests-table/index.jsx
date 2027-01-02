@@ -16,6 +16,7 @@ function RequestsTable({
   refreshing = false,
   refreshError = null,
   hasActiveFilters = false,
+  onClearFilters,
 }) {
   const columns = [
     { key: "id", label: t("home.table.id"), width: FIRST_COLUMN },
@@ -43,6 +44,8 @@ function RequestsTable({
       renderRow={(request) => (
         <RequestRow request={request} onReview={onReviewRequest} t={t} />
       )}
+      noResultsActionLabel={t("staffAccounts.filters.clear")}
+      onNoResultsAction={onClearFilters}
     />
   );
 }

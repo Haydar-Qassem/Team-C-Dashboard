@@ -1,7 +1,11 @@
 import { cloneElement, isValidElement } from "react";
 import { useTranslation } from "react-i18next";
 
-import TableState from "../table-state";
+import EmptyState from "../table-states/empty-state";
+import NoResultsState from "../table-states/no-results-state";
+import ErrorState from "../table-states/error-state";
+import ForbiddenState from "../table-states/forbidden-state";
+
 import TableSkeleton from "../table-skeleton";
 import { DataTableStyles } from "./styles";
 
@@ -22,6 +26,8 @@ function DataTable({
   emptyDescription,
   noResultsTitle,
   noResultsDescription,
+  noResultsActionLabel,
+  onNoResultsAction,
 
   loadingRows = 5,
   ariaLabel,
@@ -30,22 +36,31 @@ function DataTable({
   const { t } = useTranslation();
 
   const hasData = data.length > 0;
-  const hasInitialError = Boolean(error) && !hasData;
+
   const isInitialLoading = loading && !hasData;
+  const hasInitialError = Boolean(error) && !hasData && !loading;
 
   const isNoResults = !loading && !error && !hasData && hasActiveFilters;
 
   const isEmpty = !loading && !error && !hasData && !hasActiveFilters;
 
-  const errorMessage =
-    error?.response?.data?.message ||
-    error?.message ||
-    t("tables.states.errorDescription");
+  const errorCode = error?.response?.data?.errors?.code;
 
-  const refreshErrorMessage =
-    refreshError?.response?.data?.message ||
-    refreshError?.message ||
-    t("tables.states.refreshErrorDescription");
+  const isForbidden = errorCode === "permission_denied";
+
+  const getErrorMessage = (currentError, fallback) => {
+    return currentError?.response?.data?.message || fallback;
+  };
+
+  const errorMessage = getErrorMessage(
+    error,
+    t("tables.states.errorDescription"),
+  );
+
+  const refreshErrorMessage = getErrorMessage(
+    refreshError,
+    t("tables.states.refreshErrorDescription"),
+  );
 
   const columnCount = Math.max(columns.length, 1);
 
@@ -108,13 +123,11 @@ function DataTable({
             {hasInitialError && (
               <tr>
                 <td colSpan={columnCount} className="state-cell">
-                  <TableState
-                    variant="error"
-                    title={t("tables.states.errorTitle")}
-                    description={errorMessage}
-                    actionLabel={t("tables.states.retry")}
-                    onAction={onRetry}
-                  />
+                  {isForbidden ? (
+                    <ForbiddenState description={errorMessage} />
+                  ) : (
+                    <ErrorState description={errorMessage} onAction={onRetry} />
+                  )}
                 </td>
               </tr>
             )}
@@ -122,12 +135,9 @@ function DataTable({
             {isEmpty && (
               <tr>
                 <td colSpan={columnCount} className="state-cell">
-                  <TableState
-                    variant="empty"
-                    title={emptyTitle || t("tables.states.emptyTitle")}
-                    description={
-                      emptyDescription || t("tables.states.emptyDescription")
-                    }
+                  <EmptyState
+                    title={emptyTitle}
+                    description={emptyDescription}
                   />
                 </td>
               </tr>
@@ -136,13 +146,11 @@ function DataTable({
             {isNoResults && (
               <tr>
                 <td colSpan={columnCount} className="state-cell">
-                  <TableState
-                    variant="no-results"
-                    title={noResultsTitle || t("tables.states.noResultsTitle")}
-                    description={
-                      noResultsDescription ||
-                      t("tables.states.noResultsDescription")
-                    }
+                  <NoResultsState
+                    title={noResultsTitle}
+                    description={noResultsDescription}
+                    actionLabel={noResultsActionLabel}
+                    onAction={onNoResultsAction}
                   />
                 </td>
               </tr>

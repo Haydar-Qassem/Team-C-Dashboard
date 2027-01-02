@@ -6,7 +6,20 @@
       "errorDescription": "Something went wrong. Please try again.",
       "retry": "Try again",
       "emptyTitle": "No data",
-      "emptyDescription": "There is nothing to show yet."
+      "emptyDescription": "There is nothing to show yet.",
+      "noResultsTitle": "No results found",
+      "noResultsDescription": "Try changing your search or filters.",
+      "clearFilters": "Clear filters",
+      "forbiddenTitle": "Access denied",
+      "forbiddenDescription": "You don't have permission to view this data.",
+      "refreshing": "Updating data...",
+      "refreshErrorDescription": "Could not update the data. Showing previously loaded results."
+    },
+    "refresh": {
+      "lastUpdated": "Last updated at {{time}}",
+      "notUpdated": "Not updated yet",
+      "action": "Refresh",
+      "updating": "Updating..."
     }
   },
 

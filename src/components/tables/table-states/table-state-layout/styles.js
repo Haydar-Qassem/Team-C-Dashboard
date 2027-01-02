@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const TableStateStyles = styled.div`
+export const TableStateLayoutStyles = styled.div`
   min-height: 300px;
   width: 100%;
   padding: 36px 20px;
@@ -17,10 +17,20 @@ export const TableStateStyles = styled.div`
     display: grid;
     place-items: center;
     border-radius: 50%;
+
     background: ${({ $variant }) =>
-      $variant === "error" ? "#fbefed" : "var(--ink-50)"};
+      $variant === "error"
+        ? "#fbefed"
+        : $variant === "forbidden"
+          ? "#fff4e5"
+          : "var(--ink-50)"};
+
     color: ${({ $variant }) =>
-      $variant === "error" ? "#b4534b" : "var(--gold-700)"};
+      $variant === "error"
+        ? "#b4534b"
+        : $variant === "forbidden"
+          ? "#b7791f"
+          : "var(--gold-700)"};
 
     svg {
       width: 24px;
@@ -58,6 +68,7 @@ export const TableStateStyles = styled.div`
     font: inherit;
     font-size: 13px;
     cursor: pointer;
+    transition: background 0.2s ease;
   }
 
   button:hover {

@@ -6,7 +6,20 @@
       "errorDescription": "حدث خطأ ما، حاول مرة أخرى.",
       "retry": "إعادة المحاولة",
       "emptyTitle": "لا توجد بيانات",
-      "emptyDescription": "لا يوجد شيء لعرضه حالياً."
+      "emptyDescription": "لا يوجد شيء لعرضه حالياً.",
+      "noResultsTitle": "لا توجد نتائج",
+      "noResultsDescription": "جرّب تغيير البحث أو عوامل التصفية.",
+      "clearFilters": "مسح عوامل التصفية",
+      "forbiddenTitle": "الوصول غير مسموح",
+      "forbiddenDescription": "ليس لديك صلاحية لعرض هذه البيانات.",
+      "refreshing": "جارٍ تحديث البيانات...",
+      "refreshErrorDescription": "تعذّر تحديث البيانات. يتم عرض البيانات التي حُمّلت سابقاً."
+    },
+    "refresh": {
+      "lastUpdated": "آخر تحديث {{time}}",
+      "notUpdated": "لم يتم التحديث بعد",
+      "action": "تحديث",
+      "updating": "جارٍ التحديث..."
     }
   },
 

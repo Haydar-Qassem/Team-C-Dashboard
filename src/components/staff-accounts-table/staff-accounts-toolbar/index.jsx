@@ -10,6 +10,8 @@ import {
   ClearButton,
 } from "./styles";
 
+import TableRefreshControl from "../../tables/table-refresh-control";
+
 function StaffAccountsToolbar({
   searchQuery,
   roleFilter,
@@ -22,6 +24,9 @@ function StaffAccountsToolbar({
   onDepartmentChange,
   onClearFilters,
   hasActiveFilters,
+  lastUpdatedAt,
+  refreshing,
+  onRefresh,
 }) {
   const { t, i18n } = useTranslation();
 
@@ -89,6 +94,12 @@ function StaffAccountsToolbar({
           ))}
         </FilterSelect>
       </Filters>
+
+      <TableRefreshControl
+        lastUpdatedAt={lastUpdatedAt}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+      />
     </Toolbar>
   );
 }
