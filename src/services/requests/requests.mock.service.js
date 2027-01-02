@@ -10,6 +10,9 @@ export const getRequests = async ({
 } = {}) => {
   await delay(800);
 
+  // comment out this line to test error state
+  // throw Object.assign(new Error(), { response: { status: 503 } });
+
   // Search
   const searchedRequests = requestsData.filter((request) => {
     const query = search.trim().toLowerCase();

@@ -39,12 +39,13 @@ function RequestsTable({
       refreshError={refreshError}
       onRetry={onRetry}
       hasActiveFilters={hasActiveFilters}
+      errorTitle={t("home.errorTitle")}
       emptyTitle={t("tables.states.emptyTitle")}
       noResultsTitle={t("home.noResults")}
       renderRow={(request) => (
         <RequestRow request={request} onReview={onReviewRequest} t={t} />
       )}
-      noResultsActionLabel={t("staffAccounts.filters.clear")}
+      // noResultsActionLabel={t("staffAccounts.filters.clear")}
       onNoResultsAction={onClearFilters}
     />
   );

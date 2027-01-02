@@ -63,6 +63,10 @@ export const DataTableStyles = styled.div`
     border-bottom: 0;
   }
 
+  tbody tr:has(> .state-cell):hover {
+    background: transparent;
+  }
+
   .align-center {
     text-align: center;
   }

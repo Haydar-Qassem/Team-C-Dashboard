@@ -5,6 +5,8 @@
       "errorTitle": "Couldn’t load the data",
       "errorDescription": "Something went wrong. Please try again.",
       "retry": "Try again",
+      "serverErrorDescription": "The server connection failed ({{status}}). The data shown may be out of date — please try again.",
+      "networkErrorDescription": "Couldn’t reach the server. Check your internet connection and try again.",
       "emptyTitle": "No data",
       "emptyDescription": "There is nothing to show yet.",
       "noResultsTitle": "No results found",
@@ -101,6 +103,7 @@
   },
 
   "home": {
+    "errorTitle": "Couldn’t load requests",
     "pageTitle": "Requests",
     "breadcrumb": "Admin Dashboard / Requests",
     "quickSearch": "Quick search...",

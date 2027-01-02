@@ -1,3 +1,7 @@
+import Button from "../../../common/Button";
+import LiquidArrowButton from "../../../common/liquid-arrow-button";
+import MaskedIcon from "../../../common/masked-icon";
+
 import { TableStateLayoutStyles } from "./styles";
 
 function TableStateLayout({
@@ -6,12 +10,18 @@ function TableStateLayout({
   title,
   description,
   actionLabel,
+  actionIcon,
+  actionVariant = "outline",
   onAction,
 }) {
   return (
     <TableStateLayoutStyles $variant={variant}>
       <div className="state-icon" aria-hidden="true">
-        {Icon && <Icon />}
+        {typeof Icon === "string" ? (
+          <MaskedIcon src={Icon} size={30} />
+        ) : (
+          Icon && <Icon />
+        )}
       </div>
 
       <div className="state-copy">
@@ -20,9 +30,13 @@ function TableStateLayout({
       </div>
 
       {onAction && actionLabel && (
-        <button type="button" onClick={onAction}>
-          {actionLabel}
-        </button>
+        <LiquidArrowButton
+          label={actionLabel}
+          variant={actionVariant}
+          size="medium"
+          icon={actionIcon}
+          onClick={onAction}
+        />
       )}
     </TableStateLayoutStyles>
   );

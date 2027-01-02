@@ -3,7 +3,13 @@ import { useTranslation } from "react-i18next";
 
 import TableStateLayout from "../table-state-layout";
 
-function EmptyState({ title, description }) {
+function EmptyState({
+  title,
+  description,
+  actionLabel,
+  actionIcon,
+  onAction,
+}) {
   const { t } = useTranslation();
 
   return (
@@ -12,6 +18,9 @@ function EmptyState({ title, description }) {
       variant="empty"
       title={title || t("tables.states.emptyTitle")}
       description={description || t("tables.states.emptyDescription")}
+      actionLabel={actionLabel}
+      actionIcon={actionIcon}
+      onAction={onAction}
     />
   );
 }

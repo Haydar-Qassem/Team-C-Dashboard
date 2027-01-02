@@ -34,6 +34,9 @@ export const getStaffAccounts = async ({
 } = {}) => {
   await delay(500);
 
+  // comment out this line to test error state
+  // throw Object.assign(new Error(), { response: { status: 503 } });
+
   const normalizedQuery = normalizeSearch(search);
 
   // 1. Search
@@ -99,6 +102,7 @@ export const getStaffAccounts = async ({
   const startIndex = (safePage - 1) * pageSize;
 
   const results = filteredAccounts.slice(startIndex, startIndex + pageSize);
+  // const results = null;
 
   return {
     count,

@@ -2,8 +2,15 @@ import { FiSearch } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 
 import TableStateLayout from "../table-state-layout";
+import XIcon from "../../../../assets/icons/x.svg";
 
-function NoResultsState({ title, description, actionLabel, onAction }) {
+function NoResultsState({
+  title,
+  description,
+  actionLabel,
+  actionIcon = XIcon,
+  onAction,
+}) {
   const { t } = useTranslation();
 
   return (
@@ -13,6 +20,7 @@ function NoResultsState({ title, description, actionLabel, onAction }) {
       title={title || t("tables.states.noResultsTitle")}
       description={description || t("tables.states.noResultsDescription")}
       actionLabel={actionLabel || t("tables.states.clearFilters")}
+      actionIcon={actionIcon}
       onAction={onAction}
     />
   );

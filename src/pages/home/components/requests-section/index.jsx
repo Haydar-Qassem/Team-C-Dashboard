@@ -82,6 +82,11 @@ function RequestsSection({
     onSearchQueryChange(query);
   };
 
+  const clearFilters = () => {
+    handleSearchQueryChange("");
+    handleStatusFilterChange("all");
+  };
+
   const downloadRequests = () => {
     const headers = [
       "id",
@@ -131,6 +136,7 @@ function RequestsSection({
         onRetry={refetch}
         hasActiveFilters={Boolean(searchQuery || statusFilter !== "all")}
         onReviewRequest={reviewRequest}
+        onClearFilters={clearFilters}
         t={t}
       />
 

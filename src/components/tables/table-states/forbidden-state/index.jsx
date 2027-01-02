@@ -3,7 +3,13 @@ import { useTranslation } from "react-i18next";
 
 import TableStateLayout from "../table-state-layout";
 
-function ForbiddenState({ title, description }) {
+function ForbiddenState({
+  title,
+  description,
+  actionLabel,
+  actionIcon,
+  onAction,
+}) {
   const { t } = useTranslation();
 
   return (
@@ -12,6 +18,9 @@ function ForbiddenState({ title, description }) {
       variant="forbidden"
       title={title || t("tables.states.forbiddenTitle")}
       description={description || t("tables.states.forbiddenDescription")}
+      actionLabel={actionLabel}
+      actionIcon={actionIcon}
+      onAction={onAction}
     />
   );
 }

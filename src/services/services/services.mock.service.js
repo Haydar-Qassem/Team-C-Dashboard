@@ -7,6 +7,9 @@ const delay = (ms = 700) => new Promise((resolve) => setTimeout(resolve, ms));
 export const getServices = async ({ search = "" } = {}) => {
   await delay();
 
+  // comment out this line to test error state
+  // throw Object.assign(new Error(), { response: { status: 503 } });
+
   const query = search.trim().toLowerCase();
 
   const filteredServices = services.filter((service) => {

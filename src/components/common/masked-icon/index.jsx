@@ -2,6 +2,8 @@ export default function MaskedIcon({
   src,
   color = "currentColor",
   size = 24,
+  width,
+  height,
   label,
   className = "",
 }) {
@@ -10,8 +12,8 @@ export default function MaskedIcon({
 
   const style = {
     display: "inline-block",
-    width: dimension,
-    height: dimension,
+    width: width || dimension,
+    height: height || dimension,
     flexShrink: 0,
     backgroundColor: color,
     WebkitMaskImage: maskUrl,

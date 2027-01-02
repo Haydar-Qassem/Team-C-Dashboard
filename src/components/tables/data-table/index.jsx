@@ -22,6 +22,7 @@ function DataTable({
   onRetry,
 
   hasActiveFilters = false,
+  errorTitle,
   emptyTitle,
   emptyDescription,
   noResultsTitle,
@@ -52,10 +53,21 @@ function DataTable({
     return currentError?.response?.data?.message || fallback;
   };
 
-  const errorMessage = getErrorMessage(
-    error,
-    t("tables.states.errorDescription"),
-  );
+  const errorStatus = error?.response?.status;
+
+  const getErrorDescription = () => {
+    if (!error?.response) {
+      return t("tables.states.networkErrorDescription");
+    }
+
+    if (errorStatus >= 500) {
+      return t("tables.states.serverErrorDescription", { status: errorStatus });
+    }
+
+    return getErrorMessage(error, t("tables.states.errorDescription"));
+  };
+
+  const errorMessage = getErrorDescription();
 
   const refreshErrorMessage = getErrorMessage(
     refreshError,
@@ -126,7 +138,11 @@ function DataTable({
                   {isForbidden ? (
                     <ForbiddenState description={errorMessage} />
                   ) : (
-                    <ErrorState description={errorMessage} onAction={onRetry} />
+                    <ErrorState
+                      title={errorTitle}
+                      description={errorMessage}
+                      onAction={onRetry}
+                    />
                   )}
                 </td>
               </tr>

@@ -140,7 +140,7 @@ function Services() {
 
             <Button
               variant="primary"
-              size="M"
+              size="large"
               icon={PlusIcon}
               onClick={openAddDrawer}
             >
