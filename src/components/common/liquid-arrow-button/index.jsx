@@ -84,6 +84,7 @@ export default function LiquidArrowButton({
   loading = false,
   disabled = false,
   fullWidth = false,
+  rotateIconOnHover = false,
   type = "button",
   onClick,
   onPointerEnter,
@@ -202,6 +203,7 @@ export default function LiquidArrowButton({
       disabled={disabled || loading}
       $height={dims.height}
       $fullWidth={fullWidth}
+      $rotateIconOnHover={rotateIconOnHover}
       aria-label={label}
       aria-busy={loading}
       onClick={onClick}

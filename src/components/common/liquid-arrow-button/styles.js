@@ -119,9 +119,13 @@ export const Wrapper = styled.button`
   }
 
   /* Hover rotation */
-  &:hover:not(:disabled) .icon-motion:not(.is-loading) {
-    transform: rotate(45deg);
-  }
+  ${({ $rotateIconOnHover }) =>
+    $rotateIconOnHover &&
+    `
+      &:hover:not(:disabled) .icon-motion:not(.is-loading) {
+        transform: rotate(45deg);
+      }
+    `}
 
   @media (prefers-reduced-motion: reduce) {
     .icon-motion {

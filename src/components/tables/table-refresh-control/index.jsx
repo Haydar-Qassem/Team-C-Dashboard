@@ -39,6 +39,7 @@ function TableRefreshControl({ lastUpdatedAt, refreshing = false, onRefresh }) {
         loading={refreshing}
         disabled={!onRefresh}
         onClick={onRefresh}
+        rotateIconOnHover
       />
     </RefreshControlStyles>
   );
