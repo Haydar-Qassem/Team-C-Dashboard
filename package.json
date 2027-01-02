@@ -16,6 +16,7 @@
     "formik": "^2.4.9",
     "i18next": "^27.2.11",
     "js-cookie": "^3.0.8",
+    "lucide-react": "^1.98.0",
     "react": "^19.3.1",
     "react-countup": "^6.5.3",
     "react-dom": "^19.3.1",

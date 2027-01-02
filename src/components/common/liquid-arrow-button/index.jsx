@@ -5,9 +5,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { Button } from "./styles";
+import { sizes, variants } from "../Button/styles";
+import { Wrapper } from "./styles";
 
-// الوحدات مأخوذة من لقطتي التصميم: ارتفاع الزر 129
+// الوحدات الداخلية مبنية على ارتفاع 129
 const R = 64.5;
 const K = R * 0.5523; // لرسم نصف دائرة بمنحنى Bezier
 const REST_GAP = 117.5; // المسافة بين مركزي القوسين دون hover
@@ -59,6 +60,9 @@ function shapePath(e, c1) {
 
 export default function LiquidArrowButton({
   label,
+  variant = "primary",
+  size = "large",
+  disabled = false,
   type = "button",
   ...props
 }) {
@@ -70,9 +74,22 @@ export default function LiquidArrowButton({
   const pathRef = useRef(null);
   const arrowRef = useRef(null);
 
+  const look = variants[variant] || variants.primary;
+  const dims = sizes[size] || sizes.large;
+  const height = parseFloat(dims.height);
+  const unit = 129 / height; // وحدة SVG لكل بكسل
+  const fontSize = parseFloat(dims.fontSize) * unit;
+  const padding = parseFloat(dims.padding.split(" ")[1]) * unit;
+  const arrowScale = (parseFloat(dims.iconSize) * 0.7 * unit) / 34;
+
+  // ghost شفاف أصلاً فلا يظهر السائل، لذلك نعطيه خلفية خفيفة
+  const fill = variant === "ghost" ? "var(--ink-100)" : look.background;
+  const stroke =
+    look.border === "none" ? "none" : look.border.split(" solid ")[1];
+
   const c1 = pillWidth - R;
   const width = pillWidth + REST_GAP + SHIFT;
-  const active = hovered || focused;
+  const active = !disabled && (hovered || focused);
 
   const draw = useCallback(() => {
     const e = ease(progress.current);
@@ -83,15 +100,21 @@ export default function LiquidArrowButton({
     );
   }, [c1]);
 
-  // عرض الكبسولة يتبع طول النص (عربي أو إنجليزي)
+  // عرض الكبسولة يتبع طول النص (عربي أو إنجليزي) والحجم
   useLayoutEffect(() => {
+    let cancelled = false;
     const measure = () => {
       const length = textRef.current?.getComputedTextLength();
-      if (length) setPillWidth(Math.max(length + 156, 260));
+      if (length && !cancelled) {
+        setPillWidth(Math.max(length + padding * 2, 200));
+      }
     };
     measure();
     document.fonts?.ready.then(measure);
-  }, [label]);
+    return () => {
+      cancelled = true;
+    };
+  }, [label, fontSize, padding]);
 
   useLayoutEffect(draw, [draw]);
 
@@ -119,9 +142,11 @@ export default function LiquidArrowButton({
   }, [active, draw]);
 
   return (
-    <Button
+    <Wrapper
       {...props}
       type={type}
+      disabled={disabled}
+      $height={dims.height}
       aria-label={label}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -136,22 +161,33 @@ export default function LiquidArrowButton({
         aria-hidden="true"
       >
         <g className="mirror" style={{ "--width": `${width}px` }}>
-          <path ref={pathRef} className="shape" />
-          <g ref={arrowRef} className="arrow">
-            <path d="M-17 0H17M2 -15L17 0L2 15" />
+          <path ref={pathRef} className="shape" style={{ fill, stroke }} />
+          <g ref={arrowRef}>
+            <path
+              className="arrow"
+              style={{ stroke: look.color }}
+              transform={`scale(${arrowScale})`}
+              d="M-17 0H17M2 -15L17 0L2 15"
+            />
           </g>
         </g>
         <text
           ref={textRef}
           className="label"
-          style={{ "--offset": `${width - pillWidth}px` }}
+          style={{
+            "--offset": `${width - pillWidth}px`,
+            fill: look.color,
+            fontSize: `${fontSize}px`,
+            fontWeight: dims.fontWeight,
+          }}
           x={pillWidth / 2}
-          y="83"
+          y={R}
+          dominantBaseline="central"
           textAnchor="middle"
         >
           {label}
         </text>
       </svg>
-    </Button>
+    </Wrapper>
   );
 }

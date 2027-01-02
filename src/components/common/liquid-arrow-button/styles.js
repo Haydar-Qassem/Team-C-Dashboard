@@ -1,39 +1,45 @@
 import styled from "styled-components";
 
-export const Button = styled.button`
+export const Wrapper = styled.button`
   display: inline-block;
+  width: fit-content;
   padding: 0;
   border: 0;
   border-radius: 999px;
   background: none;
-  font-family: inherit;
+  font-family: "Cairo", sans-serif;
   cursor: pointer;
 
   svg {
     display: block;
-    height: var(--liquid-height, 64px);
+    height: ${({ $height }) => $height};
     width: auto;
     overflow: visible;
   }
 
   .shape {
-    fill: var(--liquid-bg, #fff);
-  }
-
-  .label {
-    fill: var(--liquid-color, #000);
-    font-size: 54px;
+    stroke-width: 1.2px;
+    vector-effect: non-scaling-stroke;
   }
 
   .arrow {
     fill: none;
-    stroke: var(--liquid-color, #000);
-    stroke-width: 4.5;
+    stroke-width: 1.8px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--liquid-bg, #fff);
-    outline-offset: 4px;
+    outline: 2px solid var(--gold-500);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   /* في العربية تنتقل الدائرة إلى اليسار وينعكس السهم */
